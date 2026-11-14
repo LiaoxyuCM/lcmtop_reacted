@@ -54,8 +54,8 @@ export default function Settings() {
       <h2>{t("settings.cursor_smooth_transition")}</h2>
       <SelectBar
         choices={[
-          t("global.yes"),
-          t("global.no"),
+          t("settings.options.open"),
+          t("settings.options.close"),
         ]}
         selectedIdx={localStorage.getItem("cursor_smooth_transition") == "yes" ? 0 : 1}
         onChange={(i: number) => {localStorage.setItem("cursor_smooth_transition", i == 0 ? "yes" : "no")}}

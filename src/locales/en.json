@@ -7,7 +7,7 @@
   },
   "index": {
     "loading": "Loading Resources",
-    "welcome": "Welcome",
+    "welcome": "Hello",
     "load_failed": {
       "bg": "Cannot load wallpaper",
       "subt": "Cannot load subtitle"
@@ -148,6 +148,10 @@
   "settings": {
     "entry": "Settings",
     "language": "Language",
-    "cursor_smooth_transition": "Cursor Smooth Transition"
+    "cursor_smooth_transition": "Cursor Smooth Transition",
+    "options": {
+      "open": "Open",
+      "close": "Close"
+    }
   }
 }

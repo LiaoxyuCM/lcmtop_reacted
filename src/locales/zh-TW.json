@@ -7,7 +7,7 @@
   },
   "index": {
     "loading": "正在加載資源",
-    "welcome": "歡迎",
+    "welcome": "你好",
     "load_failed": {
       "bg": "無法加載壁紙",
       "subt": "無法加載副標題"
@@ -148,6 +148,10 @@
   "settings": {
     "entry": "設置",
     "language": "語言",
-    "cursor_smooth_transition": "光標緩動"
+    "cursor_smooth_transition": "光標緩動",
+    "options": {
+      "open": "開",
+      "close": "關"
+    }
   }
 }

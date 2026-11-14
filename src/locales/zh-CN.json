@@ -7,7 +7,7 @@
   },
   "index": {
     "loading": "正在加载资源",
-    "welcome": "欢迎",
+    "welcome": "你好",
     "load_failed": {
       "bg": "无法加载壁纸",
       "subt": "无法加载副标题"
@@ -148,6 +148,10 @@
   "settings": {
     "entry": "设置",
     "language": "语言",
-    "cursor_smooth_transition": "光标缓动"
+    "cursor_smooth_transition": "光标缓动",
+    "options": {
+      "open": "开",
+      "close": "关"
+    }
   }
 }
