@@ -24,12 +24,12 @@ if (config.i18n.support_additional_lang) {
     "ru"
   );
   LANGDISP.push(
-    "日本語 (AI 生成 - 同期更新なし)",
-    "한국어 (AI 생성, 동기화 미보장)",
-    "Français (traduit par IA, non synchronisé)",
-    "Deutsch (KI-generiert, nicht synchronisiert)",
-    "Español (generado por IA, sin sincronización)",
-    "Русский (сгенерировано ИИ, без синхронизации)"
+    "日本語",
+    "한국어",
+    "Français",
+    "Deutsch",
+    "Español",
+    "Pyccкий"
   );
 }
 
@@ -41,6 +41,11 @@ export default function Settings() {
   return (
     <>
       <h2>{t("settings.language")}</h2>
+      {!(["en", "zh-CN", "zh-TW"].includes(i18n.language)) && (
+        <div className="hint warn">
+          {t("language.additional_support_warn")}
+        </div>
+      )}
       <SelectBar
         choices={LANGDISP}
         selectedIdx={langSelectedIdx}

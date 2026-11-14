@@ -5,6 +5,9 @@
     "submit": "送信",
     "global": "グローバル"
   },
+  "language": {
+    "additional_support_warn": "AI 生成 - 同期更新なし"
+  },
   "index": {
     "loading": "リソースを読み込み中",
     "welcome": "ようこそ",

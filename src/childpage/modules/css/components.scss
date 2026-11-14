@@ -119,7 +119,7 @@
       width: 100%;
     }
     &::after {
-      @include choices-bottom-styles(var(--nav-link));
+      @include choices-bottom-styles(var(--selectbar-hover));
       transition: all 0.3s ease-in-out;
     }
     &:hover::after {
@@ -127,7 +127,7 @@
     }
     &.selected {
       position: relative;
-      
+
       &::after {
         background-color: var(--timeline-point);
         width: 100%

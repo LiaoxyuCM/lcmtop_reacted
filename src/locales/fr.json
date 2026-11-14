@@ -5,6 +5,9 @@
     "submit": "Envoyer",
     "global": "Global"
   },
+  "language": {
+    "additional_support_warn": "Traduit par IA, non synchronisé"
+  },
   "index": {
     "loading": "Chargement des ressources",
     "welcome": "Bienvenue",

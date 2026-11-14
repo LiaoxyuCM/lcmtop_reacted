@@ -5,6 +5,9 @@
     "submit": "제출",
     "global": "전역"
   },
+  "language": {
+    "additional_support_warn": "AI 생성, 동기화 미보장"
+  },
   "index": {
     "loading": "리소스 로딩 중",
     "welcome": "환영합니다",

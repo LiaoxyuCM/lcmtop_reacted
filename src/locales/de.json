@@ -5,6 +5,9 @@
     "submit": "Absenden",
     "global": "Global"
   },
+  "language": {
+    "additional_support_warn": "KI-generiert, nicht synchronisiert"
+  },
   "index": {
     "loading": "Ressourcen werden geladen",
     "welcome": "Willkommen",
