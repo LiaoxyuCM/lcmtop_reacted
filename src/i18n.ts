@@ -4,6 +4,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 import en from './locales/en.json';
 import zhCN from './locales/zh-CN.json';
+import zhHK from './locales/zh-HK.json';
 import zhTW from './locales/zh-TW.json';
 
 import de from './locales/de.json';
@@ -19,6 +20,7 @@ const resources: Record<string, { translation: unknown }> = {
   // baseline
   en: { translation: en },
   'zh-CN': { translation: zhCN },
+  'zh-HK': { translation: zhHK },
   'zh-TW': { translation: zhTW },
 };
 

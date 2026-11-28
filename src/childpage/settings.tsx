@@ -5,13 +5,15 @@ import config from "../../LCMTOP_CONFIG.json";
 let LANGS = [
   "en",
   "zh-CN",
+  "zh-HK",
   "zh-TW"
 ];
 
 let LANGDISP = [
   "English",
-  "简体中文",
-  "繁體中文"
+  "简体中文 (中国大陆)",
+  "繁體中文 (中國香港特別行政區)",
+  "繁體中文 (中國臺灣省)"
 ];
 
 if (config.i18n.support_additional_lang) {
@@ -41,7 +43,7 @@ export default function Settings() {
   return (
     <>
       <h2>{t("settings.language")}</h2>
-      {!(["en", "zh-CN", "zh-TW"].includes(i18n.language)) && (
+      {!(["en", "zh-CN", "zh-HK", "zh-TW"].includes(i18n.language)) && (
         <div className="hint warn">
           {t("language.additional_support_warn")}
         </div>
