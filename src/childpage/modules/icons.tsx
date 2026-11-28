@@ -8,7 +8,7 @@ const Icons = {
     </svg>
   ),
   Scrolldown: () => (
-    <svg style={
+    <svg className="svg-scrolldown" style={
       {
         position: "absolute",
         bottom: "30px",

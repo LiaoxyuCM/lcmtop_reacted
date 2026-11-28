@@ -119,6 +119,7 @@ function Homepage() {
         <>
           <Cursor />
           <NavBar fixpos={true} />
+          <div className="homepage hpg-body">
           <div className="homepage overlay">
             <h1 className="cur-target">{t("index.welcome")}</h1>
             <p className="homepage subtitle">
@@ -183,6 +184,7 @@ function Homepage() {
             <footer style={{ margin: 0 }}>
               <FooterBaseAdvanced />
             </footer>
+          </div>
           </div>
         </>
       )}
