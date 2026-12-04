@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { SelectBar } from "./modules/components.tsx";
-import config from "../../LCMTOP_CONFIG.json";
 
 let LANGS = [
   "en",
@@ -15,25 +14,6 @@ let LANGDISP = [
   "繁體中文 (中國香港特別行政區)",
   "繁體中文 (中國臺灣省)"
 ];
-
-if (config.i18n.support_additional_lang) {
-  LANGS.push(
-    "ja",
-    "ko",
-    "fr",
-    "de",
-    "es",
-    "ru"
-  );
-  LANGDISP.push(
-    "日本語",
-    "한국어",
-    "Français",
-    "Deutsch",
-    "Español",
-    "Pyccкий"
-  );
-}
 
 export default function Settings() {
   const { t, i18n } = useTranslation();

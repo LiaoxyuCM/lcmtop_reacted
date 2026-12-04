@@ -12,7 +12,7 @@
       "bg": "Cannot load wallpaper",
       "subt": "Cannot load subtitle"
     },
-    "version.update": "Welcome back, this has been updated 2 v{{ver}}, click here to see more details!",
+    "version.update": "Welcome back, there is a new ver. {{ver}}, click here to see more details!",
     "portfolio": "Portfolio",
     "contact": "Contact",
     "greeting": {
@@ -50,7 +50,7 @@
       },
       "feedback": {
         "title": "Feedback us",
-        "content": "Found bug(s)? Or which feature(s) you wanted?"
+        "content": "Found bugs? Or any features you wanted?"
       },
       "teststyle": {
         "title": "Test styles",
@@ -60,10 +60,10 @@
     },
     "filter": {
       "main": "Filter",
-      "red2gh": "Redirect to GitHub",
-      "thissite": "Stay on this site",
+      "red2gh": "GitHub",
+      "thissite": "llcm.top",
       "program": "Programs",
-      "sitetool": "Tools in this site",
+      "sitetool": "Tools",
       "sitesupport": "Website support"
     }
   },

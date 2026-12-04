@@ -5,7 +5,7 @@ import { showToast, ToastType } from './modules/toast';
 import Icons from './modules/icons';
 import LoadingPage from './modules/loadingpage';
 import { useState, useEffect, useRef, type JSX } from 'react';
-import './modules/css/homepage.scss';
+import './css/homepage.scss';
 import { version } from "../../package.json";
 import config from "../../LCMTOP_CONFIG.json";
 
