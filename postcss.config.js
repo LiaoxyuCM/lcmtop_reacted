@@ -4,7 +4,8 @@ export default {
   plugins: [
     postcssVariableCompress([
       "--c-width",
-      "--c-height"
+      "--c-height",
+      "--toast-duration"
     ])
   ]
 };

@@ -252,7 +252,7 @@ export function Cursor() {
         display: isFinePointer ? "block" : "none"
       } as React.CSSProperties }
     >
-      {["", "", "", ""].map((_, index) => (
+      {Array(4).fill(false).map((_, index) => (
         <div key={index} />
       ))}
     </div>
