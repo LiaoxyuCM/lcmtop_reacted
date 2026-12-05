@@ -1,12 +1,13 @@
 import { NavBar, FooterBaseAdvanced, Cursor } from './modules/template_components';
-import { CodeField, Card } from './modules/components';
+import { Card } from './modules/components';
 import { useTranslation } from 'react-i18next';
 import { showToast, ToastType } from './modules/toast';
 import Icons from './modules/icons';
 import LoadingPage from './modules/loadingpage';
 import { useState, useEffect, useRef, type JSX } from 'react';
-import './modules/css/homepage.scss';
+import './css/homepage.scss';
 import { version } from "../../package.json";
+import config from "../../LCMTOP_CONFIG.json";
 
 function Homepage() {
   const { t, i18n } = useTranslation();
@@ -60,7 +61,7 @@ function Homepage() {
     if (subtitleFetchedRef.current) return;
     subtitleFetchedRef.current = true;
     if (!subtitleLoaded) {
-      fetch("https://api.liaoxyucm.top/fun/tip.php").then(resp => resp.text()).then((text: string) => {
+      fetch(config.homepage.subtitle).then(resp => resp.text()).then((text: string) => {
         setSubtitle(text);
         setSubtitleLoaded(true);
       }).catch(() => {
@@ -107,7 +108,7 @@ function Homepage() {
       <img
         className="homepage back-img"
         style={{ opacity: bgLoaded ? 1 : 0 }}
-        src="https://t.alcy.cc/pic/fj/109.webp"
+        src={config.homepage.wallpaper}
         onLoad={() => setBgLoaded(true)}
         onError={() => {
           setBgLoaded(true);
@@ -118,6 +119,7 @@ function Homepage() {
         <>
           <Cursor />
           <NavBar fixpos={true} />
+          <div className="homepage hpg-body">
           <div className="homepage overlay">
             <h1 className="cur-target">{t("index.welcome")}</h1>
             <p className="homepage subtitle">
@@ -140,20 +142,13 @@ function Homepage() {
                         >
                           {t("index.comingup.here")}
                         </a>
-                        <br />
-                        {t("index.comingup.smooth_transition")}
                       </p>
-
-                      <CodeField>
-                        <div>#cursor:disable-smooth-transition</div>
-                      </CodeField>
                     </>)
                   },
                   {
                     name: "about",
                     el: (<p>
                       {t("index.about.p1")}
-                      <br />{t("index.about.p2")}
                     </p>)
                   },
                   {
@@ -189,6 +184,7 @@ function Homepage() {
             <footer style={{ margin: 0 }}>
               <FooterBaseAdvanced />
             </footer>
+          </div>
           </div>
         </>
       )}

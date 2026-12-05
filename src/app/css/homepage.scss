@@ -1,5 +1,5 @@
 %fullscreen {
-  height: 92vh;
+  height: 100vh;
   width: 100%;
 }
 
@@ -26,11 +26,15 @@
     transition: .1s all ease-out;
   }
   &.main-parent {
-    background-color: color-mix(in srgb, var(--primary-bg) 92%, transparent);
+    background-color: color-mix(in srgb, var(--primary-bg) 100%, transparent);
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
     position: relative;
     z-index: 0;
+    width: 140%;
+    @media(max-width: 801px) {
+      width: 100%;
+    }
   }
   &.subtitle {
     color: var(--subtitle-text);
@@ -49,5 +53,17 @@
     margin: 10px 0;
     transition: all .1s ease-out;
   }
-
+  &.hpg-body {
+    display: flex;
+    flex-direction: row;
+    @media(max-width: 801px) {
+      flex-direction: column;
+    }
+  }
+  .svg-scrolldown {
+    opacity: 0;
+    @media(max-width: 801px) {
+      opacity: 1;
+    }
+  }
 }

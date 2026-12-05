@@ -1,8 +1,4 @@
 {
-  "translate.anotherlang": {
-    "simple": "EN",
-    "verbose": "English"
-  },
   "global": {
     "yes": "是",
     "no": "否",
@@ -11,7 +7,7 @@
   },
   "index": {
     "loading": "正在加载资源",
-    "welcome": "欢迎",
+    "welcome": "你好",
     "load_failed": {
       "bg": "无法加载壁纸",
       "subt": "无法加载副标题"
@@ -31,12 +27,10 @@
     },
     "comingup": {
       "main": "新版主页正在建设中, 原内容已移动到",
-      "here": "这里",
-      "smooth_transition": "若要禁用光标缓动请在URL后面加上"
+      "here": "这里"
     },
     "about": {
-      "p1": "你好, 我叫LiaoxyuCM(Lclimir), ... (其实也不知道写啥), 反正就是你好啊.",
-      "p2": "对, 就是那个经常说氯气冲NB的那个"
+      "p1": "你好, 我叫LiaoxyuCM(Lclimir), ... (其实也不知道写啥), 反正就是你好啊."
     },
     "nav": {
       "friendlinks": "友链",
@@ -148,7 +142,16 @@
     "sungge": "是一个专注于 Web 开发、开源项目分享与技术写作 的个人技术品牌"
   },
   "err.404": {
-    "message": "布豪, 网页被某个神秘小猫干没了",
+    "message": "什么也没有啊",
     "goback": "退一步海阔天空"
+  },
+  "settings": {
+    "entry": "设置",
+    "language": "语言",
+    "cursor_smooth_transition": "光标缓动",
+    "options": {
+      "open": "开",
+      "close": "关"
+    }
   }
 }

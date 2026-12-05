@@ -1,5 +1,5 @@
-@use "./childpage/modules/css/public/global_vars.scss" as *;
-@import url('https://fonts.googleapis.com/css?family=Poppins&display=swap');
+@use "./app/modules/css/public/global_vars.scss" as *;
+@import url('https://fonts.loli.net/css?family=Poppins&display=swap');
 
 * {
   margin: 0;
@@ -51,6 +51,7 @@ body {
     --timeline-card: #ffffff;
     --list-border: #{shadow-black(0.2)};
     --list-border-highlighted: #{shadow-black(0.4)};
+    --selectbar-hover: #72797d;
     --placeholder-fg: #aac3e5;
   }
   &.dark {
@@ -96,8 +97,9 @@ body {
     --timeline-card: #{shadow-white(0.05)};
     --list-border: #{shadow-white(0.2)};
     --list-border-highlighted: #{shadow-white(0.4)};
+    --selectbar-hover: #6c7783;
     --placeholder-fg: #3b506e;
-    
+
     nav div.pe img {
       filter: invert(1);
       cursor: pointer;

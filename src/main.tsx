@@ -4,12 +4,13 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './index.scss'
 import './i18n'
 import Template from './App.tsx'
-import Homepage from './childpage/index.tsx'
-import HomepageContent from './childpage/content.tsx'
-import FriendLinksContent from './childpage/friendlinks.tsx'
-import FourZeroFour from './childpage/404.tsx'
-import ToastPlayground from './childpage/toast_playground.tsx'
-import { Styletest, ComponentsDoc } from './childpage/styletest.tsx'
+import Homepage from './app/index.tsx'
+import HomepageContent from './app/content.tsx'
+import Settings from './app/settings.tsx'
+import FriendLinksContent from './app/friendlinks.tsx'
+import FourZeroFour from './app/404.tsx'
+import ToastPlayground from './app/toast_playground.tsx'
+import { Styletest, ComponentsDoc } from './app/styletest.tsx'
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
   {
     path: "/content",
     element: <Template element={HomepageContent} />
+  },
+  {
+    path: "/settings",
+    element: <Template element={Settings} />
   },
   {
     path: "/friendlinks",
