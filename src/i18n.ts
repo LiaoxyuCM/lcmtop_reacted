@@ -7,7 +7,7 @@ import zhCN from './locales/zh-CN.json';
 import zhHK from './locales/zh-HK.json';
 import zhTW from './locales/zh-TW.json';
 
-const resources: Record<string, { translation: unknown }> = {
+const resources = {
   // baseline
   en: { translation: en },
   'zh-CN': { translation: zhCN },

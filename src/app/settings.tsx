@@ -1,14 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { SelectBar } from "./modules/components.tsx";
 
-let LANGS = [
+const LANGS = [
   "en",
   "zh-CN",
   "zh-HK",
   "zh-TW"
 ];
 
-let LANGDISP = [
+const LANGDISP = [
   "English",
   "简体中文 (中国大陆)",
   "繁體中文 (中國香港特別行政區)",

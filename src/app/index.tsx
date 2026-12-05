@@ -1,5 +1,5 @@
 import { NavBar, FooterBaseAdvanced, Cursor } from './modules/template_components';
-import { CodeField, Card } from './modules/components';
+import { Card } from './modules/components';
 import { useTranslation } from 'react-i18next';
 import { showToast, ToastType } from './modules/toast';
 import Icons from './modules/icons';
