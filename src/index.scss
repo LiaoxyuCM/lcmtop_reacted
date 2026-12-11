@@ -350,6 +350,16 @@ footer {
       opacity: 1;
     }
   }
+
+  .site-timer {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 button {

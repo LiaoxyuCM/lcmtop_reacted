@@ -4,10 +4,63 @@ import { useTranslation } from 'react-i18next';
 import { showToast, ToastType } from './modules/toast';
 import Icons from './modules/icons';
 import LoadingPage from './modules/loadingpage';
-import { useState, useEffect, useRef, type JSX } from 'react';
+import { useState, useEffect, useRef, type JSX, type RefObject } from 'react';
 import './css/homepage.scss';
 import { version } from "../../package.json";
 import config from "../../LCMTOP_CONFIG.json";
+
+/** 元素进入视口时返回 true（只触发一次） */
+function useInView<T extends HTMLElement>(
+  ref: RefObject<T | null>,
+  rootMargin = "0px 0px -12% 0px"
+): boolean {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setInView(true);
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin, threshold: 0.12 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, rootMargin]);
+  return inView;
+}
+
+/** 单个文章块：进入视口后淡入 */
+function RevealArticle({
+  name,
+  children,
+  delay = 0,
+}: {
+  name: string;
+  children: JSX.Element;
+  delay?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  return (
+    <div
+      ref={ref}
+      className={`homepage article ${name} ${inView ? "is-visible" : ""}`}
+      style={{ transitionDelay: inView ? `${delay}ms` : "0ms" }}
+    >
+      {children}
+    </div>
+  );
+}
 
 function Homepage() {
   const { t, i18n } = useTranslation();
@@ -67,9 +120,7 @@ function Homepage() {
       }).catch(() => {
         showToast.nohook(
           t("index.load_failed.subt"),
-          {
-            type: ToastType.Error
-          }
+          { type: ToastType.Error }
         );
         setSubtitle("No data");
         setSubtitleLoaded(true);
@@ -79,6 +130,12 @@ function Homepage() {
 
   useEffect(() => {
     if (loading || !subtitle) return;
+    // 尊重减少动效偏好
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      setSubtitleDsp(subtitle);
+      return;
+    }
 
     let idx = 0;
     let timer: ReturnType<typeof setTimeout>;
@@ -93,9 +150,87 @@ function Homepage() {
     };
 
     step();
-
     return () => clearTimeout(timer);
   }, [loading, subtitle]);
+
+  const cardsData: {
+    link: string,
+    title: string,
+    content: string,
+    filter: [string, string],
+    targetblank?: boolean
+  }[] = [
+    {
+      link: 'https://github.com/LiaoxyuCM/lcmtop_reacted',
+      title: t("content.card.siterepo.title"),
+      content: t("content.card.siterepo.content"),
+      filter: ["red2gh", "program"],
+      targetblank: true
+    },
+    {
+      link: 'https://github.com/LiaoxyuCM/lcmtop_reacted/issues',
+      title: t("content.card.feedback.title"),
+      content: t("content.card.feedback.content"),
+      filter: ["red2gh", "sitesupport"],
+      targetblank: true
+    },
+    {
+      link: '/styletest',
+      title: t("content.card.teststyle.title"),
+      content: t("content.card.teststyle.content"),
+      filter: ["thissite", "sitetool"],
+      targetblank: false
+    },
+    {
+      link: 'https://liaoxyucm.top',
+      title: "liaoxyucm.top",
+      content: t("content.card.return2liaoxyucmtop.content"),
+      filter: ["thissite", "sitesupport"],
+      targetblank: true
+    }
+  ];
+
+  const articles: { name: string; el: JSX.Element }[] = [
+    {
+      name: "about",
+      el: <p>{t("index.about.p1")}</p>,
+    },
+    {
+      name: "portfolio",
+      el: (
+        <>
+          <h3>{t("index.portfolio")}</h3>
+          <div className="cards">
+            {cardsData.map((card, index) => {
+              return (
+                <Card
+                  link={card.link}
+                  title={card.title}
+                  content={card.content}
+                  iconAttach={card.filter.includes("red2gh") ? <Icons.GitHub /> : <></>}
+                  targetblank={card.targetblank}
+                  key={index}
+                />
+              );
+            })}
+          </div>
+        </>
+      ),
+    },
+    {
+      name: "contact",
+      el: (
+        <>
+          <h3>{t("index.contact")}</h3>
+          <ul>
+            <li><a href="mailto:me@liaoxyucm.top">me@liaoxyucm.top</a></li>
+            <li><a href="https://github.com/LiaoxyuCM">GitHub</a></li>
+          </ul>
+        </>
+      ),
+    },
+  ];
+
 
   return (
     <>
@@ -114,82 +249,65 @@ function Homepage() {
           setBgLoaded(true);
           showToast.nohook(t("index.load_failed.bg"), { type: ToastType.Error });
         }}
+        alt=""
       />
       {!loading && (
         <>
           <Cursor />
           <NavBar fixpos={true} />
           <div className="homepage hpg-body">
-          <div className="homepage overlay">
-            <h1 className="cur-target">{t("index.welcome")}</h1>
-            <p className="homepage subtitle">
-              {subtitleDsp}
-            </p>
-            <Icons.Scrolldown />
-          </div>
-          <div className="homepage main-parent">
-            <main>
-              {
-                [
-                  {
-                    name: "comingup",
-                    el: (<>
-                      <p>
-                        {t("index.comingup.main")}
-                        <a
-                          href="content/"
-                          style={{fontWeight: "bold"}}
-                        >
-                          {t("index.comingup.here")}
-                        </a>
-                      </p>
-                    </>)
-                  },
-                  {
-                    name: "about",
-                    el: (<p>
-                      {t("index.about.p1")}
-                    </p>)
-                  },
-                  {
-                    name: "portfolio",
-                    el: (<>
-                      <h3>{t("index.portfolio")}</h3>
-                      <div className="cards">
-                        <Card
-                          title="lcmtop_reacted"
-                          content="Lorem ipsum dolor sit amet."
-                          link="#"
-                        />
-                      </div>
-                    </>)
-                  },
-                  {
-                    name: "contact",
-                    el: (<>
-                      <h3>{t("index.contact")}</h3>
-                      <ul>
-                        <li><a href="mailto:me@liaoxyucm.top">me@liaoxyucm.top</a></li>
-                        <li><a href="https://github.com/LiaoxyuCM">GitHub</a></li>
-                      </ul>
-                    </>)
-                  }
-                ].map(({name, el}: {name: string, el: JSX.Element}, index: number) => (
-                  <div className={ `homepage article ${name}` } key={index}>
-                    { el }
+            {/* 顶部 Hero 区 */}
+            <section className="homepage overlay">
+              <h1 className="cur-target">{t("index.welcome")}</h1>
+              <p className="homepage subtitle">{subtitleDsp}</p>
+              <Icons.Scrolldown />
+            </section>
+
+            {/* 下方左右分栏 */}
+            <div className="homepage main-parent">
+              <div className="homepage content-grid">
+                {/* 左：介绍卡片 */}
+                <aside className="homepage intro-panel">
+                  <h2 className="intro-panel__title">{t("index.about.title")}</h2>
+                  <div className="intro-panel__cards">
+                    <div className="intro-card">
+                      <span className="intro-card__label">{t("index.intro.role", "Role")}</span>
+                      <span className="intro-card__value">Frontend Developer / Also works on Backend</span>
+                    </div>
+                    <div className="intro-card">
+                      <span className="intro-card__label">{t("index.intro.stack", "Stack")}</span>
+                      <span className="intro-card__value">React · TypeScript · SCSS · Python Django · PHP · Linux</span>
+                    </div>
+                    <div className="intro-card">
+                      <span className="intro-card__label">{t("index.intro.focus", "Focus")}</span>
+                      <span className="intro-card__value">Web · UI</span>
+                    </div>
+                    <div className="intro-card">
+                      <span className="intro-card__label">{t("index.intro.contact", "Contact")}</span>
+                      <span className="intro-card__value">me@liaoxyucm.top</span>
+                    </div>
                   </div>
-                ))
-              }
-            </main>
-            <footer style={{ margin: 0 }}>
-              <FooterBaseAdvanced />
-            </footer>
-          </div>
+                </aside>
+
+                {/* 右：主页内容 */}
+                <main className="homepage main-content">
+                  {articles.map(({ name, el }, index) => (
+                    <RevealArticle key={name} name={name} delay={index * 80}>
+                      {el}
+                    </RevealArticle>
+                  ))}
+                </main>
+              </div>
+
+              <footer style={{ margin: 0 }}>
+                <FooterBaseAdvanced />
+              </footer>
+            </div>
           </div>
         </>
       )}
     </>
-  )
+  );
 }
 
-export default Homepage
+export default Homepage;

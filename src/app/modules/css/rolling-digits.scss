@@ -1,0 +1,55 @@
+.rolling-digits {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  line-height: 1;
+  vertical-align: baseline;
+
+  &__group {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__sep {
+    margin: 0 2px;
+    opacity: .7;
+  }
+
+  &__colon {
+    margin: 0 2px;
+    opacity: .7;
+  }
+
+  // 单个数字位：视窗高度 = 1em，内部 0-9 竖直排列
+  &__digit {
+    position: relative;
+    display: inline-block;
+    width: 1ch;
+    height: 1em;
+    overflow: hidden;
+    vertical-align: bottom;
+
+    &-strip {
+      display: flex;
+      flex-direction: column;
+      transition: transform .45s cubic-bezier(.22, .7, .25, 1);
+      will-change: transform;
+
+      span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 1em;
+        line-height: 1em;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__digit-strip {
+      transition: none;
+    }
+  }
+}

@@ -8,12 +8,15 @@
     @extend %fullscreen;
 
     position: fixed;
+    top: 0;
+    left: 0;
     object-fit: cover;
     background-position: center;
     background-repeat: no-repeat;
     z-index: -9178;
     transition: opacity 0.3s ease-in;
   }
+
   &.overlay {
     @extend %fullscreen;
 
@@ -25,17 +28,17 @@
     position: relative;
     transition: .1s all ease-out;
   }
+
   &.main-parent {
     background-color: color-mix(in srgb, var(--primary-bg) 100%, transparent);
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
     position: relative;
     z-index: 0;
-    width: 140%;
-    @media(max-width: 801px) {
-      width: 100%;
-    }
+    width: 100%; // 修复原来的 140% 横向溢出
+    min-height: 100vh;
   }
+
   &.subtitle {
     color: var(--subtitle-text);
     display: flex;
@@ -49,21 +52,106 @@
       width: 0;
     }
   }
+
   &.article {
     margin: 10px 0;
-    transition: all .1s ease-out;
+    // 滚动淡入
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .55s ease-out, transform .55s cubic-bezier(.2, .7, .2, 1);
+    will-change: opacity, transform;
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
+
   &.hpg-body {
     display: flex;
-    flex-direction: row;
-    @media(max-width: 801px) {
-      flex-direction: column;
+    flex-direction: column; // 上下排版
+  }
+
+  .svg-scrolldown {
+    opacity: 1;
+    cursor: pointer;
+  }
+
+  // ===== 下方左右分栏 =====
+  &.content-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 0;
+
+    @media (max-width: 801px) {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding: 1.5rem 1rem 0;
     }
   }
-  .svg-scrolldown {
-    opacity: 0;
-    @media(max-width: 801px) {
-      opacity: 1;
+
+  &.intro-panel {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+
+    @media (max-width: 801px) {
+      position: static;
     }
+
+    &__title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      color: var(--primary-text);
+      margin-bottom: .9rem;
+    }
+
+    &__cards {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+  }
+
+  &.main-content {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.intro-card {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--secondary-bg);
+  box-shadow: 0 1px 2px var(--card-shadow);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+
+  &:hover {
+    border-color: var(--primary-text);
+    box-shadow: 0 0 0 3px var(--body-link-hover-shadow);
+    transform: translateY(-1px);
+  }
+
+  &__label {
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--footer-text);
+  }
+
+  &__value {
+    font-size: .92rem;
+    font-weight: 500;
+    color: var(--secondary-text);
+    word-break: break-word;
   }
 }

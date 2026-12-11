@@ -25,12 +25,9 @@
       "night": "Good night!",
       "late_night": "It's late at night, take care of your health!"
     },
-    "comingup": {
-      "main": "The new version of the homepage is under construction, and the original content has been moved to ",
-      "here": "here"
-    },
     "about": {
-      "p1": "Hi, I'm LiaoxyuCM(Lclimir), ... (Actually I didn't know what to write), anyway, here is the hello."
+      "p1": "Hi, I'm LiaoxyuCM(Lclimir), ... (Actually I didn't know what to write), anyway, here is the hello.",
+      "title": "About Me"
     },
     "nav": {
       "friendlinks": "FriendLinks",
@@ -39,7 +36,8 @@
         "dark": "Dark mode"
       }
     },
-    "timer": "This site has been running for {{d}}d {{h}}h {{m}}min {{s}}s."
+    "timer": "Running for ",
+    "timer_unit.day": "d"
   },
   "content": {
     "search.placeholder": "Hit \"/\" to search via Bing",
