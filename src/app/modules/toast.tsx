@@ -15,7 +15,7 @@ export type ToastType = typeof ToastType[keyof typeof ToastType];
 
 const activeToasts: { element: HTMLElement; height: number }[] = [];
 
-const updateToastPositions = () => {
+function updateToastPositions() {
   let accumulatedHeight: number = 60;
   activeToasts.forEach((toast: { element: HTMLElement; height: number }) => {
     const topPosition: number = accumulatedHeight;
@@ -24,7 +24,7 @@ const updateToastPositions = () => {
   });
 };
 
-const removeToast = (toastElement: HTMLElement) => {
+function removeToast(toastElement: HTMLElement) {
   const index = activeToasts.findIndex(t => t.element === toastElement);
   if (index !== -1) {
     toastElement.classList.add('toast-exit');
@@ -37,40 +37,35 @@ const removeToast = (toastElement: HTMLElement) => {
   }
 };
 
-// 各类型对应的 SVG 图标（统一 16x16，使用 currentColor 以便跟随文字颜色）
+function svgGen(inner: string): string {
+  return `<svg viewBox="0 0 16 16" width="16" height="16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner.replace(/\n\s*/g, "")}</svg>`
+}
+
 const iconSvg: Record<ToastType, string> = {
   [ToastType.Normal]: '',
 
-  [ToastType.Info]: `
-    <svg viewBox="0 0 16 16" width="16" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5"/>
-    </svg>`,
+  [ToastType.Info]: svgGen(`
+    <path d="M5.6 5.6a2.4 2.4 0 1 1 3.4 2.2c-.6.4-1 .8-1 1.5v.5"/>
+    <circle cx="8" cy="12.2" r="0.8" fill="currentColor" stroke="none"/>
+  `),
 
-  [ToastType.Success]: `
-    <svg viewBox="0 0 16 16" width="16" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 8.5l3.2 3.2M7 11L13 5"/>
-    </svg>`,
+  [ToastType.Success]: svgGen(`<path d="M3 8.5l3.2 3.2L13 5"/>`),
 
-  [ToastType.Warn]: `
-    <svg viewBox="0 0 16 16" width="16" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M8 2v7"/>
-      <circle cx="8" cy="14" r="1.2" fill="currentColor" stroke="none"/>
-    </svg>`,
+  [ToastType.Warn]: svgGen(`
+    <path d="M8 2.5v7"/>
+    <circle cx="8" cy="12.8" r="0.8" fill="currentColor" stroke="none"/>
+  `),
 
-  [ToastType.Error]: `
-    <svg viewBox="0 0 16 16" width="16" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 4l8 8M12 4l-8 8"/>
-    </svg>`,
+  [ToastType.Error]: svgGen(`<path d="M4 4l8 8M12 4l-8 8"/>`),
 
-  [ToastType.Debug]: `
-    <svg viewBox="0 0 16 16" width="16" height="20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <ellipse cx="8" cy="9" rx="2.6" ry="3.4"/>
-      <path d="M5.6 6.8L4 5.2M10.4 6.8L12 5.2"/>
-      <path d="M5.4 9H2.8M10.6 9h2.6"/>
-      <path d="M5.6 11.4L4 13M10.4 11.4L12 13"/>
-      <circle cx="7.2" cy="8.2" r="0.45" fill="currentColor" stroke="none"/>
-      <circle cx="8.8" cy="8.2" r="0.45" fill="currentColor" stroke="none"/>
-    </svg>`,
+  [ToastType.Debug]: svgGen(`
+    <ellipse cx="8" cy="9" rx="2.6" ry="3.4"/>
+    <path d="M5.6 6.8L4 5.2M10.4 6.8L12 5.2"/>
+    <path d="M5.4 9H2.8M10.6 9h2.6"/>
+    <path d="M5.6 11.4L4 13M10.4 11.4L12 13"/>
+    <circle cx="7.2" cy="8.2" r="0.45" fill="currentColor" stroke="none"/>
+    <circle cx="8.8" cy="8.2" r="0.45" fill="currentColor" stroke="none"/>
+  `),
 };
 
 export interface ToastOptions {

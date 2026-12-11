@@ -44,7 +44,7 @@ function Homepage() {
       showToast.nohook(
         t("index.version.update", {ver: version}),
         {
-          onClick: () => {window.open("https://github.com/LiaoxyuCM/lcmtop_reacted/releases/latest", "_blank")},
+          onClick: () => {window.open(`https://github.com/LiaoxyuCM/lcmtop_reacted/releases/tag/${version}`, "_blank")},
           duration: 5000
         }
       );

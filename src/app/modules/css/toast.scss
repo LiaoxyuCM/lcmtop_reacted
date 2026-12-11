@@ -53,7 +53,7 @@ body {
   transition: top 0.3s ease, opacity 0.3s ease;
   opacity: 1;
   overflow: hidden;
-  
+
   .toast-divition {
     display: flex;
     gap: 4px;
@@ -61,6 +61,11 @@ body {
 
     .toast-icon {
       align-items: center;
+      
+      svg {
+        fill: none;
+        stroke: currentColor;
+      }
     }
   }
 

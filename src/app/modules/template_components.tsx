@@ -71,7 +71,7 @@ export function NavBar({fixpos = false}: {fixpos?: boolean}) {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
-  
+
   useEffect(() => {
     const handleScroll = () => {
       setIsUnscrolled(window.scrollY < 21);
@@ -179,10 +179,10 @@ export function Cursor() {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(pointer: fine)");
-    
+
     const handler = (e: MediaQueryListEvent) => setIsFinePointer(e.matches);
     mediaQuery.addEventListener('change', handler);
-    
+
     return () => mediaQuery.removeEventListener('change', handler);
   }, []);
 
@@ -192,7 +192,7 @@ export function Cursor() {
     const handleMouseMove = (ev: MouseEvent) => {
       let mcaX: number = ev.clientX;
       let mcaY: number = ev.clientY;
-      
+
       if (cTgt) {
         const rect = cTgt.getBoundingClientRect();
         const cttX: number = rect.left + rect.width / 2;

@@ -47,7 +47,7 @@ export function CardFriendLink({ title, content, link, imagesrc, targetblank = t
       href={link ? link : "#"}
       onClick={
         link ?
-          () => { } :
+          void 0 :
           (e) => { e.preventDefault() }
       }
       target={targetblank ? "_blank" : ""}
