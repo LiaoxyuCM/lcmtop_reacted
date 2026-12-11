@@ -29,6 +29,30 @@
       "p1": "你好, 我叫LiaoxyuCM(Lclimir), ... (其实也不知道写啥), 反正就是你好啊.",
       "title": "关于我"
     },
+    "timeline": {
+      "title": "经历",
+      "t1": {
+        "title": "项目 lcmtop_reacted 启动",
+        "desc": "此前一直都是原生 HTML 驱动的网站。"
+      },
+      "t2": {
+        "title": "迁移域名"
+      },
+      "t3": {
+        "title": "0.8.0 发布",
+        "desc": "随后就是漫长的 0.8.x 时代，很久没动 minor 号。"
+      },
+      "t4": {
+        "title": "第一次大面积 Vibe Coding",
+        "desc": "加入了很多功能。"
+      }
+    },
+    "skills": {
+      "title": "技能",
+      "frontend": "前端",
+      "backend": "后端",
+      "tools": "工具"
+    },
     "nav": {
       "friendlinks": "友链",
       "theme": {

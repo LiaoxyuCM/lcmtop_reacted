@@ -14,14 +14,13 @@ function useInView<T extends HTMLElement>(
   ref: RefObject<T | null>,
   rootMargin = "0px 0px -12% 0px"
 ): boolean {
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(
+    () => typeof IntersectionObserver === "undefined"
+  );
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
-    }
+    if (typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -133,7 +132,7 @@ function Homepage() {
     // 尊重减少动效偏好
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
-      setSubtitleDsp(subtitle);
+      queueMicrotask(() => setSubtitleDsp(subtitle));
       return;
     }
 
@@ -213,6 +212,87 @@ function Homepage() {
                 />
               );
             })}
+          </div>
+        </>
+      ),
+    },
+    {
+      name: "timeline",
+      el: (
+        <>
+          <h3>{t("index.timeline.title")}</h3>
+          <ol className="timelinex">
+            {(
+              [
+                {
+                  time: "2026/4/25",
+                  title: t("index.timeline.t1.title"),
+                  desc: t("index.timeline.t1.desc"),
+                },
+                {
+                  time: "2026/6/5",
+                  title: t("index.timeline.t2.title"),
+                  desc: "reactdemo.liaoxyucm.top => llcm.top"
+                },
+                {
+                  time: "2026/8/12",
+                  title: t("index.timeline.t3.title", "0.8.0 发布"),
+                  desc: t("index.timeline.t3.desc", "随后就是漫长的 0.8.X 时代, 没动minor"),
+                },
+                {
+                  time: "2026/12/12",
+                  title: t("index.timeline.t4.title", "第一次大面积 Vibe Coding"),
+                  desc: t("index.timeline.t4.desc", "加入了很多功能"),
+                },
+              ] as { time: string; title: string; desc: string }[]
+            ).map((item: {
+              time: string;
+              title: string;
+              desc: string;
+            }, i: number) => (
+              <li className="timelinex__item" key={i}>
+                <span className="timelinex__time">{item.time}</span>
+                <div className="timelinex__body">
+                  <h4 className="timelinex__title">{item.title}</h4>
+                  <p className="timelinex__desc">{item.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      ),
+    },
+    {
+      name: "skills",
+      el: (
+        <>
+          <h3>{t("index.skills.title", "技能")}</h3>
+          <div className="skill-groups">
+            {(
+              [
+                {
+                  group: t("index.skills.frontend", "前端"),
+                  items: ["React", "TypeScript", "SCSS", "Vite", "i18next"],
+                },
+                {
+                  group: t("index.skills.backend", "后端"),
+                  items: ["Python", "Django", "PHP", "Nginx", "MySQL"],
+                },
+                {
+                  group: t("index.skills.tools", "工具"),
+                  items: ["Linux", "Git", "GitHub Actions", "Neovim"],
+                },
+              ] as { group: string; items: string[] }[]
+            ).map((g) => (
+              <div className="skill-group" key={g.group}>
+                <span className="skill-group__name">{g.group}</span>
+                <div className="skill-group__tags">
+                  {g.items.map((s: string) => (
+                    <span className="skill-tag" key={s}>{s}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </>
       ),
