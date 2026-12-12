@@ -7,6 +7,27 @@ const Icons = {
       />
     </svg>
   ),
+  Globe: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24"
+      className="req_fillnone"
+      strokeWidth="2" strokeLinecap="round"
+      strokeLinejoin="round" aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <line x1="2" y1="12" x2="22" y2="12" />
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </svg>
+  ),
+  FriendLink: () => (
+    <svg width="18" height="18" viewBox="0 0 24 24"
+      className="req_fillnone"
+      strokeWidth="2" strokeLinecap="round"
+      strokeLinejoin="round" aria-hidden="true"
+    >
+      <path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5" />
+      <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" />
+    </svg>
+  ),
   Scrolldown: () => (
     <svg className="svg-scrolldown" style={{
       position: "absolute",

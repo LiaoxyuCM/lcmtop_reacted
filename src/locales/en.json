@@ -165,14 +165,5 @@
   "err.404": {
     "message": "Nothing there!",
     "goback": "Go Back"
-  },
-  "settings": {
-    "entry": "Settings",
-    "language": "Language",
-    "cursor_smooth_transition": "Cursor Smooth Transition",
-    "options": {
-      "open": "Open",
-      "close": "Close"
-    }
   }
 }

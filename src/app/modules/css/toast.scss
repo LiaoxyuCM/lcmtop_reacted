@@ -63,8 +63,7 @@ body {
       align-items: center;
       
       svg {
-        fill: none;
-        stroke: currentColor;
+        @extend %svg-fill-none;
       }
     }
   }

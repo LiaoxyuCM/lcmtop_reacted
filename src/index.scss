@@ -140,6 +140,10 @@ nav {
   box-sizing: border-box;
   transition: all 0.3s ease;
 
+  svg.req_fillnone {
+    @extend %svg-fill-none;
+  }
+
   &.unscrolled {
     background-color: transparent;
     -webkit-backdrop-filter: none;
@@ -154,17 +158,6 @@ nav {
     letter-spacing: -0.01em;
     margin-right: auto;
     text-decoration: none;
-  }
-  %global-navbar {
-    cursor: pointer;
-    text-decoration: none;
-    color: var(--nav-link);
-    padding: 0.4rem 0.2rem;
-    transition: color 0.2s, border-color 0.2s;
-    &:hover {
-      color: var(--primary-text);
-      // border-bottom-color: var(--primary-text);
-    }
   }
   div.pc a {
     @extend %global-navbar;
@@ -568,4 +561,3 @@ table {
   0%, 100% { transform: translateX(-50%) translateY(0); }
   50% { transform: translateX(-50%) translateY(8px); }
 }
-

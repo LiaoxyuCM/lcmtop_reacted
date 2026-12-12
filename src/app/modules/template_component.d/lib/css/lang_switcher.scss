@@ -1,0 +1,104 @@
+@use "../../../css/public/global_vars.scss" as *;
+
+.lang-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  .lang-trigger {
+    @extend %global-navbar; // 复用导航栏链接视觉
+    display: inline-flex;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 0.4rem 0.2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--nav-link);
+
+    &:hover {
+      color: var(--primary-text);
+    }
+  }
+
+  .lang-menu {
+    position: absolute;
+    top: 100%;
+    right: 0; // 避免超出屏幕右侧
+    margin-top: 6px;
+    min-width: 220px;
+    padding: 6px;
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px var(--nav-shadow);
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+    z-index: 200;
+
+    &.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .lang-hint {
+      font-size: 12px;
+      padding: 6px 8px;
+      margin-bottom: 4px;
+      border-radius: 4px;
+    }
+
+    .lang-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--secondary-text);
+      font-size: 14px;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+
+      &:hover {
+        background: var(--button-bg);
+        color: var(--primary-text);
+      }
+
+      &.selected {
+        background: var(--button-selected);
+        color: #fff;
+      }
+    }
+  }
+}
+
+// 移动端菜单里也复用同一套样式，verbose 模式带文字
+@media (max-width: 600px) {
+  .mobile-menu .lang-switcher {
+    display: block;
+    width: 100%;
+
+    .lang-trigger {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 10px 20px;
+    }
+
+    .lang-menu {
+      position: static;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      box-shadow: none;
+      border: none;
+      background: transparent;
+      padding: 0 12px;
+    }
+  }
+}

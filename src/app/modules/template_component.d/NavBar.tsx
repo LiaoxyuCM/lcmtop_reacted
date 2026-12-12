@@ -1,5 +1,6 @@
 import { useState, useEffect, type Dispatch, type SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
+import LangSwitcher from "./lib/LangSwitcher"; 
 import Icons from "../icons";
 
 function NavBarBaseContent(
@@ -9,7 +10,7 @@ function NavBarBaseContent(
   const { t } = useTranslation();
   return (
     <>
-      <a href="/settings">{t("settings.entry")}</a>
+      <LangSwitcher verbose={verbose} />
       <a href="#" onClick={(e) => {
         e.preventDefault();
         const newDarkmode = !darkmode;
@@ -40,7 +41,13 @@ function NavBarBaseContent(
           <Icons.GitHub />
         }
       </a>
-      <a href="/friendlinks">{t("index.nav.friendlinks")}</a>
+      <a href="/friendlinks">
+        {verbose ? (
+          t("index.nav.friendlinks")
+        ) : (
+          <Icons.FriendLink />
+        )}
+      </a>
     </>
   )
 }

@@ -166,14 +166,5 @@
   "err.404": {
     "message": "什麼也沒有啊",
     "goback": "退一步海闊天空"
-  },
-  "settings": {
-    "entry": "設置",
-    "language": "語言",
-    "cursor_smooth_transition": "光標緩動",
-    "options": {
-      "open": "開",
-      "close": "關"
-    }
   }
 }

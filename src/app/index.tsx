@@ -291,33 +291,37 @@ function Homepage() {
               <Icons.Scrolldown />
             </section>
 
-            {/* 下方左右分栏 */}
             <div className="homepage main-parent">
               <div className="homepage content-grid">
-                {/* 左：介绍卡片 */}
                 <aside className="homepage intro-panel">
                   <h2 className="intro-panel__title">{t("index.about.title")}</h2>
                   <div className="intro-panel__cards">
-                    <div className="intro-card">
-                      <span className="intro-card__label">{t("index.intro.role", "Role")}</span>
-                      <span className="intro-card__value">Frontend Developer / Also works on Backend</span>
-                    </div>
-                    <div className="intro-card">
-                      <span className="intro-card__label">{t("index.intro.stack", "Stack")}</span>
-                      <span className="intro-card__value">React · TypeScript · SCSS · Python Django · PHP · Linux</span>
-                    </div>
-                    <div className="intro-card">
-                      <span className="intro-card__label">{t("index.intro.focus", "Focus")}</span>
-                      <span className="intro-card__value">Web · UI</span>
-                    </div>
-                    <div className="intro-card">
-                      <span className="intro-card__label">{t("index.intro.contact", "Contact")}</span>
-                      <span className="intro-card__value">me@liaoxyucm.top</span>
-                    </div>
+                    {([
+                      {
+                        label: t("index.intro.role", "Role"),
+                        value: "Frontend Developer / Also works on Backend"
+                      },
+                      {
+                        label: t("index.intro.stack", "Stack"),
+                        value: "React · TypeScript · SCSS · Python Django · PHP · Linux"
+                      },
+                      {
+                        label: t("index.intro.focus", "Focus"),
+                        value: "Web · UI"
+                      },
+                      {
+                        label: t("index.intro.contact", "Contact"),
+                        value: "me@liaoxyucm.top"
+                      }
+                    ] as {label: string; value: string}[]).map(({label, value}, idx: number) => (
+                      <div className="intro-card" key={idx}>
+                        <span className="intro-card__label">{label}</span>
+                        <span className="intro-card__value">{value}</span>
+                      </div>
+                    ))}
                   </div>
                 </aside>
 
-                {/* 右：主页内容 */}
                 <main className="homepage main-content">
                   {articles.map(({ name, el }, index) => (
                     <RevealArticle key={name} name={name} delay={index * 80}>

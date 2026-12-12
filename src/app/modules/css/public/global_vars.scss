@@ -1,5 +1,23 @@
 $hint_toast-types: error, warn, success, info, debug;
 
+
+%global-navbar {
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--nav-link);
+  padding: 0.4rem 0.2rem;
+  transition: color 0.2s, border-color 0.2s;
+  &:hover {
+    color: var(--primary-text);
+    // border-bottom-color: var(--primary-text);
+  }
+}
+
+%svg-fill-none {
+  fill: none;
+  stroke: currentColor;
+}
+
 @function shadow-black($alpha: 0) {
   @return rgba(0,0,0,$alpha);
 };
