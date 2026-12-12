@@ -56,7 +56,8 @@ function Homepage() {
     if (!loading) {
       showToast.nohook(t("index.greeting." + greet));
     }
-  }, [loading, greet, t]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, greet]);
 
   useEffect(() => {
     if (subtitleFetchedRef.current) return;

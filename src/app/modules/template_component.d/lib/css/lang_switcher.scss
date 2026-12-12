@@ -1,5 +1,18 @@
 @use "../../../css/public/global_vars.scss" as *;
 
+body {
+  &:not(.dark) {
+    --langswitch-hover-fg: #{shadow-black(0.89)};
+    --langswitch-hover-bg: #d8e9ff;
+    --langswitch-selected: #3381ff;
+  }
+  &.dark {
+    --langswitch-hover-fg: #{shadow-white(0.89)};
+    --langswitch-hover-bg: #{shadow-white(0.08)};
+    --langswitch-selected: #2b70e1;
+  }
+}
+
 .lang-switcher {
   position: relative;
   display: inline-flex;
@@ -66,12 +79,12 @@
       transition: background .15s ease, color .15s ease;
 
       &:hover {
-        background: var(--button-bg);
-        color: var(--primary-text);
+        background: var(--langswitch-hover-bg);
+        color: var(--langswitch-hover-fg);
       }
 
       &.selected {
-        background: var(--button-selected);
+        background: var(--langswitch-selected);
         color: #fff;
       }
     }
