@@ -8,17 +8,15 @@ const Icons = {
     </svg>
   ),
   Scrolldown: () => (
-    <svg className="svg-scrolldown" style={
-      {
-        position: "absolute",
-        bottom: "30px",
-        left: "50%",
-        transform: "translateX(-50%)",
-        width: "40px",
-        height: "40px",
-        animation: "bounce 1.5s infinite"
-      }
-    } viewBox="0 0 24 24">
+    <svg className="svg-scrolldown" style={{
+      position: "absolute",
+      bottom: "30px",
+      left: "50%",
+      transform: "translateX(-50%)",
+      width: "40px",
+      height: "40px",
+      animation: "bounce 1.5s infinite"
+    }} viewBox="0 0 24 24">
       <path d="M12 14.5l-5-5 1.4-1.4 3.6 3.6 3.6-3.6 1.4 1.4z" />
     </svg>
   ),

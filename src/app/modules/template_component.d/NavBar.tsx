@@ -1,0 +1,119 @@
+import { useState, useEffect, type Dispatch, type SetStateAction } from "react";
+import { useTranslation } from "react-i18next";
+import Icons from "../icons";
+
+function NavBarBaseContent(
+  { darkmode, setDarkmode, verbose = false }:
+  { darkmode: boolean, setDarkmode: Dispatch<SetStateAction<boolean>>, verbose?: boolean }
+) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <a href="/settings">{t("settings.entry")}</a>
+      <a href="#" onClick={(e) => {
+        e.preventDefault();
+        const newDarkmode = !darkmode;
+        setDarkmode(newDarkmode);
+        localStorage.setItem("darkmode", (!darkmode).toString());
+        if (newDarkmode) {
+          document.body.classList.add('dark');
+        } else {
+          document.body.classList.remove('dark');
+        }
+      }}>
+        {darkmode ?
+          (
+            verbose ?
+              t("index.nav.theme.light") :
+              <Icons.LightMode />
+          ) :
+          (
+            verbose ?
+              t("index.nav.theme.dark") :
+              <Icons.DarkMode />
+          )
+        }
+      </a>
+      <a href="https://github.com/LiaoxyuCM" target="_blank">
+        {verbose ?
+          <>GitHub</> :
+          <Icons.GitHub />
+        }
+      </a>
+      <a href="/friendlinks">{t("index.nav.friendlinks")}</a>
+    </>
+  )
+}
+
+export default function NavBar({fixpos = false}: {fixpos?: boolean}) {
+  const [isMobile, setIsMobile] = useState<boolean>(false);
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [isUnscrolled, setIsUnscrolled] = useState<boolean>(true);
+  const [progress, setProgress] = useState<number>(0);
+
+  // read color theme (light / dark) from localStorage and set it to the root element
+  const [darkmode, setDarkmode] = useState<boolean>(
+    Boolean(localStorage.getItem("darkmode") === "true")
+  );
+
+  // Navbar on Mobile device
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 600);
+    };
+    window.addEventListener('resize', handleResize);
+
+    handleResize();
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsUnscrolled(window.scrollY < 21);
+      setProgress(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  return (
+    <nav
+      className={
+        isUnscrolled ? 'unscrolled' : ''
+      }
+      style={fixpos ? {position: 'fixed'} : {}}
+    >
+      <div className="navbar-progress" style={{
+        width: `${progress}%`,
+        backgroundColor: (darkmode ? `hsl(${(212.98 + progress*3.6) % 360}deg 97.71% 65.69%)` : `hsl(${(225.93 + progress*3.6) % 360}deg 70.73% 40.2%)`)
+      }}/>
+      <a href="/">llcm.top</a>
+      <div
+        className="pe" style={{ display: isMobile ? "" : "none" }}
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+      >
+        <Icons.Menu />
+      </div>
+      <div className="pc" style={{ display: isMobile ? "none" : "" }}>
+        <NavBarBaseContent darkmode={darkmode} setDarkmode={setDarkmode} />
+      </div>
+
+      {isMobile && ( // 死磕deepseek的第n天
+        <>
+          <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
+            <button className="close-btn ignore-button-default-style" onClick={() => setIsMenuOpen(false)}>✕</button>
+            <NavBarBaseContent verbose={true} darkmode={darkmode} setDarkmode={setDarkmode} />
+          </div>
+        </>
+      )}
+    </nav>
+  );
+}
