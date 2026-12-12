@@ -3,25 +3,25 @@
     "yes": "是",
     "no": "否",
     "submit": "提交",
-    "global": "全局"
+    "global": "全域"
   },
   "index": {
-    "loading": "正在加載資源",
+    "loading": "正在載入資源",
     "welcome": "你好",
     "load_failed": {
-      "bg": "無法加載壁紙",
-      "subt": "無法加載副標題"
+      "bg": "無法載入桌布",
+      "subt": "無法載入副標題"
     },
     "version.update": "歡迎回來, 剛剛本站已經更新至v{{ver}}, 點擊這裡查看更多內容!",
     "portfolio": "作品集",
     "contact": "聯繫",
     "greeting": {
-      "morning": "早上好!",
+      "morning": "早安!",
       "forenoon": "上午好!",
       "noon": "中午好!",
       "afternoon_early": "午安!",
       "afternoon": "下午好!",
-      "evening": "晚上好!",
+      "evening": "晚安!",
       "night": "晚安!",
       "late_night": "已經三更半夜了, 當心下身體哦!"
     },
@@ -36,10 +36,10 @@
         "desc": "此前一直都是原生 HTML 驅動的網站。"
       },
       "t2": {
-        "title": "遷移域名"
+        "title": "遷移網域"
       },
       "t3": {
-        "title": "0.8.0 發佈",
+        "title": "0.8.0 發布",
         "desc": "隨後就是漫長的 0.8.x 時代，很久沒動 minor 號。"
       },
       "t4": {
@@ -68,10 +68,10 @@
     "card": {
       "siterepo": {
         "title": "本站倉庫",
-        "content": "查看本站的源代碼"
+        "content": "查看本站的原始碼"
       },
       "feedback": {
-        "title": "反饋問題",
+        "title": "回饋問題",
         "content": "發現Bug? 或者有任何建議?"
       },
       "teststyle": {
@@ -95,26 +95,26 @@
       "error": "錯誤",
       "warn": "警告",
       "success": "成功",
-      "info": "信息",
-      "debug": "調試"
+      "info": "資訊",
+      "debug": "偵錯"
     },
     "element": {
       "header": "{{lvl}}級標題",
       "p": "文本段",
       "strong": "粗體",
       "em": "斜體",
-      "u": "下劃線",
+      "u": "底線",
       "del": "刪除",
-      "a": "鏈接",
+      "a": "連結",
       "code.comment": "一段代碼",
       "button": {
         "default": "按鈕",
         "toggle": "切換狀態",
         "highlighted": "高亮的按鈕",
-        "disabled": "被禁用的按鈕"
+        "disabled": "被停用的按鈕"
       },
       "codefield": "代碼段",
-      "input": "文本框",
+      "input": "文字方塊",
       "textarea": "文本域",
       "choice": "選擇",
       "hint": {
@@ -140,21 +140,21 @@
         "name": "參數",
         "type": "類型",
         "required": "是否必傳",
-        "default": "默認值"
+        "default": "預設值"
       }
     },
     "toast": {
-      "enter": "測試信息框",
+      "enter": "測試資訊框",
       "input": {
         "content": "輸入內容",
-        "duration": "輸入持續時間 (ms), 默認: 2000"
+        "duration": "輸入持續時間 (ms), 預設: 2000"
       },
       "onclick": {
         "remove": "點擊時移除",
-        "redirect": "點擊時跳轉 (鏈接)"
+        "redirect": "點擊時跳轉 (連結)"
       },
-      "default": "默認信息框信息",
-      "onclick_redirect.input": "輸入鏈接, 例如指向某豪俊金曲的鏈接"
+      "default": "預設資訊框資訊",
+      "onclick_redirect.input": "輸入連結, 例如指向某豪俊金曲的連結"
     }
   },
   "friendlinks": {
@@ -170,7 +170,7 @@
   "settings": {
     "entry": "設置",
     "language": "語言",
-    "cursor_smooth_transition": "光標緩動",
+    "cursor_smooth_transition": "游標緩動",
     "options": {
       "open": "開",
       "close": "關"

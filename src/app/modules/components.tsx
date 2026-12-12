@@ -66,19 +66,20 @@ export function CardFriendLink({ title, content, link, imagesrc, targetblank = t
 }
 
 interface TimelineProps {
-  title: string,
+  time: string;
+  title: string;
   content: string
 }
 
-export function TimelineItem({ title, content }: TimelineProps) {
+export function TimelineItem({ time, title, content }: TimelineProps) {
   return (
-    <div className="timeline-item">
-      <div className="timeline-dot"></div>
-      <div className="timeline-date">{title}</div>
-      <div className="timeline-content">
-        <p>{content}</p>
+    <li className="timeline__item">
+      <span className="timeline__time">{time}</span>
+      <div className="timeline__body">
+        <h4 className="timeline__title">{title}</h4>
+        <p className="timeline__desc">{content}</p>
       </div>
-    </div>
+    </li>
   )
 }
 

@@ -1,5 +1,5 @@
 import { NavBar, FooterBaseAdvanced, Cursor } from './modules/template_components';
-import { Card } from './modules/components';
+import { Card, TimelineItem } from './modules/components';
 import { useTranslation } from 'react-i18next';
 import { showToast, ToastType } from './modules/toast';
 import Icons from './modules/icons';
@@ -221,7 +221,7 @@ function Homepage() {
       el: (
         <>
           <h3>{t("index.timeline.title")}</h3>
-          <ol className="timelinex">
+          <ol className="timeline">
             {(
               [
                 {
@@ -245,18 +245,17 @@ function Homepage() {
                   desc: t("index.timeline.t4.desc", "加入了很多功能"),
                 },
               ] as { time: string; title: string; desc: string }[]
-            ).map((item: {
-              time: string;
-              title: string;
-              desc: string;
+            ).map(({
+              time,
+              title,
+              desc
             }, i: number) => (
-              <li className="timelinex__item" key={i}>
-                <span className="timelinex__time">{item.time}</span>
-                <div className="timelinex__body">
-                  <h4 className="timelinex__title">{item.title}</h4>
-                  <p className="timelinex__desc">{item.desc}</p>
-                </div>
-              </li>
+              <TimelineItem
+                key={i}
+                time={time}
+                title={title}
+                content={desc}
+              />
             ))}
           </ol>
         </>

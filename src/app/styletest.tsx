@@ -182,16 +182,18 @@ export function Styletest() {
           </tr>
         </tbody>
       </table>
-      <div className="timeline">
+      <ol className="timeline">
         <TimelineItem
+          time="2026/12/11"
           title={te("timeline")}
           content=".timeline&gt;.timeline-item+&gt;{.timeline-dot, .timeline-date, .timeline-content&gt;p}"
         />
         <TimelineItem
+          time="2026/12/12"
           title={te("timeline")}
-          content=".timeline&gt;TimelineItem(...)"
+          content="ol.timeline&gt;TimelineItem(...)"
         />
-      </div>
+      </ol>
       <a href="/styletest/doc/components#timeline">
         {t("teststyle.doc.components.learn", {el: te("timeline")})}
       </a><br />
@@ -366,7 +368,13 @@ export function ComponentsDoc() {
         <ParamThead />
         <tbody>
           <tr>
-            <td>datetime</td>
+            <td>time</td>
+            <td>string</td>
+            <td>{t("global.yes")}</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>title</td>
             <td>string</td>
             <td>{t("global.yes")}</td>
             <td></td>
