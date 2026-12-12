@@ -83,8 +83,8 @@ export default function Cursor() {
     const leave = () => {
       targetRef.current = null;
       rootRef.current?.classList.remove("is-hover");
-      rootRef.current?.style.setProperty("--c-width", "4.2rem");
-      rootRef.current?.style.setProperty("--c-height", "4.2rem");
+      rootRef.current?.style.setProperty("--c-width", "");
+      rootRef.current?.style.setProperty("--c-height", "");
     };
 
     const els = Array.from(document.querySelectorAll<HTMLElement>(selector));

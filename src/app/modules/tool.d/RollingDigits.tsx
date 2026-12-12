@@ -1,5 +1,5 @@
 import { memo } from "react";
-import "../css/rolling-digits.scss";
+import "../css/rolling_digits.scss";
 
 interface RollingDigitsProps {
   value: string;

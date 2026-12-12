@@ -1,3 +1,3 @@
 export default function HomepageContent() {
-  return <p>Deperated.</p>
+  return <p>Deprecated.</p>
 }
