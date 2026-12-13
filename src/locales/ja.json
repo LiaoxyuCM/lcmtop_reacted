@@ -16,13 +16,13 @@
     "portfolio": "ポートフォリオ",
     "contact": "お問い合わせ",
     "greeting": {
-      "morning": "おはようございます！",
-      "forenoon": "午前中はいいですね！",
-      "noon": "こんにちは！",
-      "afternoon_early": "良い午後を！",
-      "afternoon": "こんにちは！",
-      "evening": "こんばんは！",
-      "night": "おやすみなさい！",
+      "morning": "おはようございます",
+      "forenoon": "午前中はいいですね",
+      "noon": "こんにちは",
+      "afternoon_early": "良い午後を",
+      "afternoon": "こんにちは",
+      "evening": "こんばんは",
+      "night": "おやすみなさい",
       "late_night": "もう深夜ですよ、体調に気をつけてくださいね！"
     },
     "about": {
@@ -79,14 +79,6 @@
         "content": "各種HTML要素のスタイル表示をテスト"
       },
       "return2liaoxyucmtop.content": "liaoxyucm.topに戻る"
-    },
-    "filter": {
-      "main": "フィルター",
-      "red2gh": "GitHubへ移動",
-      "thissite": "サイト内",
-      "program": "開発プロジェクト",
-      "sitetool": "サイト内ツール",
-      "sitesupport": "サイトサポート"
     }
   },
   "teststyle": {

@@ -16,13 +16,13 @@
     "portfolio": "Portfolio",
     "contact": "Contact",
     "greeting": {
-      "morning": "Good morning!",
-      "forenoon": "Happy forenoon!",
-      "noon": "Good noon!",
-      "afternoon_early": "Good afternoon!",
-      "afternoon": "Good afternoon!",
-      "evening": "Good evening!",
-      "night": "Good night!",
+      "morning": "Good morning",
+      "forenoon": "Happy forenoon",
+      "noon": "Good noon",
+      "afternoon_early": "Good afternoon",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Good night",
       "late_night": "It's late at night, take care of your health!"
     },
     "about": {
@@ -78,14 +78,6 @@
         "content": "Test display of HTML elements"
       },
       "return2liaoxyucmtop.content": "Return to liaoxyucm.top"
-    },
-    "filter": {
-      "main": "Filter",
-      "red2gh": "GitHub",
-      "thissite": "llcm.top",
-      "program": "Programs",
-      "sitetool": "Tools",
-      "sitesupport": "Website support"
     }
   },
   "teststyle": {

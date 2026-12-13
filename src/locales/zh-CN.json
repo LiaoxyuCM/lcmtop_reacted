@@ -16,13 +16,13 @@
     "portfolio": "作品集",
     "contact": "联系",
     "greeting": {
-      "morning": "早上好!",
-      "forenoon": "上午好!",
-      "noon": "中午好!",
-      "afternoon_early": "午安!",
-      "afternoon": "下午好!",
-      "evening": "晚上好!",
-      "night": "晚安!",
+      "morning": "早上好",
+      "forenoon": "上午好",
+      "noon": "中午好",
+      "afternoon_early": "午安",
+      "afternoon": "下午好",
+      "evening": "晚上好",
+      "night": "晚安",
       "late_night": "已经三更半夜了, 当心下身体哦!"
     },
     "about": {
@@ -79,14 +79,6 @@
         "content": "测试各种HTML元素的样式展示"
       },
       "return2liaoxyucmtop.content": "返回 liaoxyucm.top"
-    },
-    "filter": {
-      "main": "过滤",
-      "red2gh": "跳转到GitHub",
-      "thissite": "站内",
-      "program": "开发项目",
-      "sitetool": "站内工具",
-      "sitesupport": "网站支持"
     }
   },
   "teststyle": {

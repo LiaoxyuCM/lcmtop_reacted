@@ -16,13 +16,13 @@
     "portfolio": "포트폴리오",
     "contact": "연락처",
     "greeting": {
-      "morning": "좋은 아침입니다!",
-      "forenoon": "좋은 오전입니다!",
-      "noon": "점심시간입니다!",
-      "afternoon_early": "좋은 오후입니다!",
-      "afternoon": "좋은 오후입니다!",
-      "evening": "좋은 저녁입니다!",
-      "night": "잘 자요!",
+      "morning": "좋은 아침입니다",
+      "forenoon": "좋은 오전입니다",
+      "noon": "점심시간입니다",
+      "afternoon_early": "좋은 오후입니다",
+      "afternoon": "좋은 오후입니다",
+      "evening": "좋은 저녁입니다",
+      "night": "잘 자요",
       "late_night": "벌써 한밤중이에요, 몸조심하세요!"
     },
     "about": {
@@ -79,14 +79,6 @@
         "content": "다양한 HTML 요소의 스타일 표시 테스트"
       },
       "return2liaoxyucmtop.content": "liaoxyucm.top으로 돌아가기"
-    },
-    "filter": {
-      "main": "필터",
-      "red2gh": "GitHub로 이동",
-      "thissite": "사이트 내",
-      "program": "개발 프로젝트",
-      "sitetool": "사이트 내 도구",
-      "sitesupport": "사이트 지원"
     }
   },
   "teststyle": {
