@@ -4,7 +4,8 @@
   },
   "homepage": {
     "wallpaper": "https://t.alcy.cc/pic/fj/109.webp",
-    "subtitle": "https://api.liaoxyucm.top/fun/tip.php"
+    "version_detail": "https://github.com/LiaoxyuCM/lcmtop_reacted/releases/tag/%VERSION",
+    "subtitle": "https://api.liaoxyucm.top/fun/tip.php?lang=%LANG"
   },
   "toast_playground": {
     "default_redirect": "https://www.bilibili.com/video/BV1GJ411x7h7"

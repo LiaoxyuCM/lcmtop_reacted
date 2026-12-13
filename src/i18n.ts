@@ -6,6 +6,8 @@ import en from './locales/en.json';
 import zhCN from './locales/zh-CN.json';
 import zhHK from './locales/zh-HK.json';
 import zhTW from './locales/zh-TW.json';
+import ja from './locales/ja.json';
+import ko from './locales/ko.json';
 
 const resources = {
   // baseline
@@ -13,6 +15,8 @@ const resources = {
   'zh-CN': { translation: zhCN },
   'zh-HK': { translation: zhHK },
   'zh-TW': { translation: zhTW },
+  ja: { translation: ja },
+  ko: { translation: ko },
 };
 
 i18n

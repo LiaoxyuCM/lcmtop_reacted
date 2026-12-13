@@ -45,7 +45,7 @@ function Homepage() {
       showToast.nohook(
         t("index.version.update", {ver: version}),
         {
-          onClick: () => {window.open(`https://github.com/LiaoxyuCM/lcmtop_reacted/releases/tag/${version}`, "_blank")},
+          onClick: () => {window.open(config.homepage.version_detail.replace("%VERSION", version), "_blank")},
           duration: 5000
         }
       );
@@ -63,7 +63,7 @@ function Homepage() {
     if (subtitleFetchedRef.current) return;
     subtitleFetchedRef.current = true;
     if (!subtitleLoaded) {
-      fetch(config.homepage.subtitle).then(resp => resp.text()).then((text: string) => {
+      fetch(config.homepage.subtitle.replace("%LANG", i18n.language)).then(resp => resp.text()).then((text: string) => {
         setSubtitle(text);
         setSubtitleLoaded(true);
       }).catch(() => {
@@ -186,13 +186,13 @@ function Homepage() {
                 },
                 {
                   time: "2026/8/12",
-                  title: t("index.timeline.t3.title", "0.8.0 发布"),
-                  desc: t("index.timeline.t3.desc", "随后就是漫长的 0.8.X 时代, 没动minor"),
+                  title: t("index.timeline.t3.title"),
+                  desc: t("index.timeline.t3.desc"),
                 },
                 {
                   time: "2026/12/12",
-                  title: t("index.timeline.t4.title", "第一次大面积 Vibe Coding"),
-                  desc: t("index.timeline.t4.desc", "加入了很多功能"),
+                  title: t("index.timeline.t4.title"),
+                  desc: t("index.timeline.t4.desc"),
                 },
               ] as { time: string; title: string; desc: string }[]
             ).map(({
@@ -220,15 +220,15 @@ function Homepage() {
             {(
               [
                 {
-                  group: t("index.skills.frontend", "前端"),
+                  group: t("index.skills.frontend"),
                   items: ["React", "TypeScript", "SCSS", "Vite", "i18next"],
                 },
                 {
-                  group: t("index.skills.backend", "后端"),
+                  group: t("index.skills.backend"),
                   items: ["Python", "Django", "PHP", "Nginx", "MySQL"],
                 },
                 {
-                  group: t("index.skills.tools", "工具"),
+                  group: t("index.skills.tools"),
                   items: ["Linux", "Git", "GitHub Actions", "Neovim"],
                 },
               ] as { group: string; items: string[] }[]
@@ -285,7 +285,6 @@ function Homepage() {
           <Cursor />
           <NavBar fixpos={true} />
           <div className="homepage hpg-body">
-            {/* 顶部 Hero 区 */}
             <section className="homepage overlay">
               <h1 className="cur-target">{t("index.welcome")}</h1>
               <p className="homepage subtitle">{subtitleDsp}</p>

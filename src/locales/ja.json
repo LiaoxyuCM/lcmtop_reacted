@@ -5,35 +5,53 @@
     "submit": "送信",
     "global": "グローバル"
   },
-  "language": {
-    "additional_support_warn": "AI 生成 - 同期更新なし"
-  },
   "index": {
     "loading": "リソースを読み込み中",
-    "welcome": "ようこそ",
+    "welcome": "こんにちは",
     "load_failed": {
       "bg": "壁紙を読み込めません",
       "subt": "サブタイトルを読み込めません"
     },
-    "version.update": "おかえりなさい！サイトが v{{ver}} に更新されました。ここをクリックして詳細をご覧ください！",
+    "version.update": "おかえりなさい。ちょうど当サイトがv{{ver}}に更新されました。ここをクリックして詳細をご覧ください！",
     "portfolio": "ポートフォリオ",
     "contact": "お問い合わせ",
     "greeting": {
       "morning": "おはようございます！",
-      "forenoon": "おはようございます！",
+      "forenoon": "午前中はいいですね！",
       "noon": "こんにちは！",
-      "afternoon_early": "こんにちは！",
+      "afternoon_early": "良い午後を！",
       "afternoon": "こんにちは！",
       "evening": "こんばんは！",
       "night": "おやすみなさい！",
-      "late_night": "もう深夜です。体に気をつけてくださいね！"
-    },
-    "comingup": {
-      "main": "新しいホームページは制作中です。元のコンテンツはこちらに移動しました：",
-      "here": "ここ"
+      "late_night": "もう深夜ですよ、体調に気をつけてくださいね！"
     },
     "about": {
-      "p1": "こんにちは、LiaoxyuCM（Lclimir）です。…（正直何を書けばいいか分かりませんが）、とにかくよろしくお願いします。"
+      "p1": "こんにちは、LiaoxyuCM（Lclimir）です。…（実は何を書けばいいかわからない）、とにかくこんにちは。",
+      "title": "私について"
+    },
+    "timeline": {
+      "title": "経歴",
+      "t1": {
+        "title": "プロジェクト lcmtop_reacted 開始",
+        "desc": "それまではずっとネイティブHTMLで動くサイトでした。"
+      },
+      "t2": {
+        "title": "ドメイン移行"
+      },
+      "t3": {
+        "title": "0.8.0 リリース",
+        "desc": "その後は長い0.8.x時代が続き、長い間マイナーバージョンは動きませんでした。"
+      },
+      "t4": {
+        "title": "初の大規模Vibe Coding",
+        "desc": "多くの機能を追加しました。"
+      }
+    },
+    "skills": {
+      "title": "スキル",
+      "frontend": "フロントエンド",
+      "backend": "バックエンド",
+      "tools": "ツール"
     },
     "nav": {
       "friendlinks": "リンク集",
@@ -42,31 +60,32 @@
         "dark": "ダークモード"
       }
     },
-    "timer": "このサイトは {{d}}日 {{h}}時間 {{m}}分 {{s}}秒 生きています"
+    "timer": "当サイトは経過しました",
+    "timer_unit.day": "日"
   },
   "content": {
-    "search.placeholder": "「/」キーで Bing 検索",
+    "search.placeholder": "「/」を押してBing検索",
     "card": {
       "siterepo": {
-        "title": "サイトリポジトリ",
-        "content": "このサイトのソースコードを見る"
+        "title": "当サイトのリポジトリ",
+        "content": "当サイトのソースコードを見る"
       },
       "feedback": {
         "title": "問題を報告",
-        "content": "バグを見つけましたか？ご意見はありますか？"
+        "content": "バグを発見？またはご提案がありますか？"
       },
       "teststyle": {
         "title": "スタイルテスト",
-        "content": "各種 HTML 要素のスタイルをテスト"
+        "content": "各種HTML要素のスタイル表示をテスト"
       },
-      "return2liaoxyucmtop.content": "liaoxyucm.top に戻る"
+      "return2liaoxyucmtop.content": "liaoxyucm.topに戻る"
     },
     "filter": {
       "main": "フィルター",
-      "red2gh": "GitHub へ移動",
+      "red2gh": "GitHubへ移動",
       "thissite": "サイト内",
       "program": "開発プロジェクト",
-      "sitetool": "サイトツール",
+      "sitetool": "サイト内ツール",
       "sitesupport": "サイトサポート"
     }
   },
@@ -80,22 +99,22 @@
       "debug": "デバッグ"
     },
     "element": {
-      "header": "レベル {{lvl}} 見出し",
-      "p": "段落",
+      "header": "{{lvl}}見出し",
+      "p": "テキスト段落",
       "strong": "太字",
       "em": "斜体",
       "u": "下線",
-      "del": "取り消し線",
+      "del": "削除線",
       "a": "リンク",
-      "code.comment": "コードの一部",
+      "code.comment": "コードの一節",
       "button": {
         "default": "ボタン",
-        "toggle": "切り替え",
+        "toggle": "状態切り替え",
         "highlighted": "ハイライトボタン",
-        "disabled": "無効なボタン"
+        "disabled": "無効化されたボタン"
       },
       "codefield": "コードブロック",
-      "input": "テキスト入力",
+      "input": "テキストボックス",
       "textarea": "テキストエリア",
       "choice": "選択",
       "hint": {
@@ -109,48 +128,43 @@
         "friendlink": "リンクカード"
       },
       "table": {
-        "col": "列",
-        "value": "値"
+        "col": "表の列",
+        "value": "表の値"
       },
       "timeline": "タイムライン",
-      "selectbar": "セレクトバー"
+      "selectbar": "選択バー"
     },
     "doc.components": {
       "learn": "コンポーネント {{el}} のパラメータ",
       "param": {
         "name": "パラメータ",
         "type": "型",
-        "required": "必須",
-        "default": "デフォルト"
+        "required": "必須かどうか",
+        "default": "デフォルト値"
       }
     },
     "toast": {
-      "enter": "テストトースト",
+      "enter": "テスト情報ボックス",
       "input": {
-        "content": "内容を入力",
-        "duration": "表示時間 (ms) を入力、デフォルト: 2000"
+        "content": "入力内容",
+        "duration": "表示時間 (ms)、デフォルト: 2000"
       },
       "onclick": {
         "remove": "クリックで削除",
-        "redirect": "クリックでリダイレクト (URL)"
+        "redirect": "クリックで遷移 (リンク)"
       },
-      "default": "デフォルトのトーストメッセージ",
-      "onclick_redirect.input": "URL を入力してください（例：ある流行曲へのリンク）"
+      "default": "デフォルト情報ボックスの内容",
+      "onclick_redirect.input": "リンクを入力、例えば某豪俊金曲へのリンク"
     }
   },
   "friendlinks": {
-    "muahax": "NexaCore Team がすべての権利を保有します",
-    "zhtech": "Zhonghe — 労働者と農民に栄光あれ 🅥",
-    "zi": "無人区 — 非営利組織",
-    "sungge": "Web 開発・オープンソース共有・技術執筆に注力する個人技術ブランド"
+    "muahax": "NexaCore Team 全著作権所有",
+    "zhtech": "衆和 - 労農階級万歳🅥",
+    "zi": "無人区 —— 非営利組織",
+    "sungge": "Web開発、オープンソースプロジェクト共有、技術記事執筆に特化した個人技術ブランド"
   },
   "err.404": {
-    "message": "おっと、このページは謎の子猫に壊されました",
-    "goback": "一歩下がれば広い海と空"
-  },
-  "settings": {
-    "entry": "設定",
-    "language": "言語",
-    "cursor_smooth_transition": "カーソルのスムージング (カーソル緩和)"
+    "message": "何もありません",
+    "goback": "一歩引けば広い海と空"
   }
 }

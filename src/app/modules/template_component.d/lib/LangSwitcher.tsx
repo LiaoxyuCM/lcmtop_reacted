@@ -4,20 +4,24 @@ import { useTranslation } from "react-i18next";
 import Icons from "../../icons";
 import './css/lang_switcher.scss';
 
-const LANGS = ["en", "zh-CN", "zh-HK", "zh-TW"];
+const LANGS = ["en", "zh-CN", "zh-HK", "zh-TW", "ja", "ko"];
 
 const LANGDISP = [
   "English",
   "简体中文 (中国大陆)",
   "繁體中文 (中國香港特別行政區)",
   "繁體中文 (中國臺灣省)",
+  "日本語 (AI 生成)",
+  "한국어 (AI 생성)"
 ];
 
 const LANG_SHORT: Record<string, string> = {
   en: "EN",
   "zh-CN": "简",
-  "zh-HK": "繁·港",
-  "zh-TW": "繁·臺",
+  "zh-HK": "港繁",
+  "zh-TW": "臺繁",
+  "ja": "日",
+  "ko": "한"
 };
 
 export default function LangSwitcher({ verbose = false }: { verbose?: boolean }) {
