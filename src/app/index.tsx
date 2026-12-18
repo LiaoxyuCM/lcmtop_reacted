@@ -16,7 +16,7 @@ function Homepage() {
   const [bgLoaded, setBgLoaded] = useState<boolean>(false);
   const [subtitleLoaded, setSubtitleLoaded] = useState<boolean>(false);
   const subtitleFetchedRef = useRef<boolean>(false);
-  const [subtitle, setSubtitle] = useState<string>("/* LiaoxyuCM, Lclimir */");
+  const [subtitle, setSubtitle] = useState<string>(config.homepage.subtitle_fallback);
   const [subtitleDsp, setSubtitleDsp] = useState<string>("");
 
   const timeRanges: {max: number, value: string}[] = [
@@ -215,7 +215,7 @@ function Homepage() {
       name: "skills",
       el: (
         <>
-          <h3>{t("index.skills.title", "技能")}</h3>
+          <h3>{t("index.skills.title")}</h3>
           <div className="skill-groups">
             {(
               [

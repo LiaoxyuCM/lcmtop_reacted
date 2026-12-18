@@ -5,11 +5,13 @@ body {
     --langswitch-hover-fg: #{shadow-black(0.89)};
     --langswitch-hover-bg: #d8e9ff;
     --langswitch-selected: #3381ff;
+    --langswitch-bg: #f8fbff70;
   }
   &.dark {
     --langswitch-hover-fg: #{shadow-white(0.89)};
     --langswitch-hover-bg: #{shadow-white(0.08)};
     --langswitch-selected: #2b70e1;
+    --langswitch-bg: #070c1870;
   }
 }
 
@@ -42,7 +44,9 @@ body {
     margin-top: 6px;
     min-width: 220px;
     padding: 6px;
-    background: var(--primary-bg);
+    background: var(--langswitch-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     border: 1px solid var(--primary-border);
     border-radius: 8px;
     box-shadow: 0 8px 24px var(--nav-shadow);

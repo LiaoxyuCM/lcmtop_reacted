@@ -2,6 +2,7 @@ import { useState, useEffect, type Dispatch, type SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
 import LangSwitcher from "./lib/LangSwitcher"; 
 import Icons from "../icons";
+import config from "../../../../LCMTOP_CONFIG.json";
 
 function NavBarBaseContent(
   { darkmode, setDarkmode, verbose = false }:
@@ -102,7 +103,7 @@ export default function NavBar({fixpos = false}: {fixpos?: boolean}) {
         width: `${progress}%`,
         backgroundColor: (darkmode ? `hsl(${(212.98 + progress*3.6) % 360}deg 97.71% 65.69%)` : `hsl(${(225.93 + progress*3.6) % 360}deg 70.73% 40.2%)`)
       }}/>
-      <a href="/">llcm.top</a>
+      <a href="/">{config.navbar.title}</a>
       <div
         className="pe" style={{ display: isMobile ? "" : "none" }}
         onClick={() => setIsMenuOpen(!isMenuOpen)}

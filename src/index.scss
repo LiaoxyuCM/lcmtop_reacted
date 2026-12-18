@@ -131,23 +131,34 @@ nav {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  background-color: var(--secondary-bg);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
+  isolation: isolate;
 
   padding: 0.6rem 1.2rem;
   box-shadow: 0 4px 12px var(--nav-shadow);
   box-sizing: border-box;
   transition: all 0.3s ease;
 
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--secondary-bg);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+  }
+
   svg.req_fillnone {
     @extend %svg-fill-none;
   }
 
   &.unscrolled {
-    background-color: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    &::before {
+      background-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
     box-shadow: none;
   }
 

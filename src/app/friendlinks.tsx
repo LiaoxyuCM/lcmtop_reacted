@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { CardFriendLink } from "./modules/components";
 
-function FriendLinksContent() {
+export default function FriendLinksContent() {
   const { t } = useTranslation();
   const friendlinksData: {
     link: string,
@@ -51,4 +51,3 @@ function FriendLinksContent() {
   )
 }
 
-export default FriendLinksContent;

@@ -1,13 +1,19 @@
 import { useState, useEffect } from "react";
 import RollingDigits from '../tool.d/RollingDigits';
 import { useTranslation } from "react-i18next";
+import { version } from '../../../../package.json';
+import config from '../../../../LCMTOP_CONFIG.json';
 
 export const FooterBase = () => (
-  <p onClick={(e) => {
-    if (e.currentTarget.textContent) {
-      e.currentTarget.textContent = "Hello, QiChlorine!"; // Dont translate it 2 other langs, keep it english.
-    }
-  }}>GPLv3 - &copy; LiaoxyuCM Lclimir × FrontMeteor 2024-{new Date().getFullYear()}</p> // It either (see above).
+  <>
+    <p>GPLv3 - &copy; LiaoxyuCM Lclimir × FrontMeteor 2024-{new Date().getFullYear()}</p>
+    <p>lcmtop_reacted&nbsp;
+      <a
+        href={config.homepage.version_detail.replace("%VERSION", version)}
+        target="_blank"
+      >v{version}</a>
+    </p>
+  </>
 )
 
 
@@ -16,7 +22,7 @@ export default function FooterBaseAdvanced() {
   const [dur, setDur] = useState({ d: "0", h: "00", m: "00", s: "00" });
 
   useEffect(() => {
-    const startTime = new Date("2026/01/04 22:25:00").getTime();
+    const startTime = new Date(config.footer.timer.start_time).getTime();
 
     const update = () => {
       const ms = Date.now() - startTime;
