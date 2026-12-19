@@ -1,17 +1,18 @@
 import { useState, useEffect, type Dispatch, type SetStateAction } from "react";
-import { useTranslation } from "react-i18next";
+import type { useTranslation as useTranslationHook } from "react-i18next";
 import LangSwitcher from "./lib/LangSwitcher"; 
 import Icons from "../icons";
-import config from "../../../../LCMTOP_CONFIG.json";
+
+type UseTranslationHook = typeof useTranslationHook;
 
 function NavBarBaseContent(
-  { darkmode, setDarkmode, verbose = false }:
-  { darkmode: boolean, setDarkmode: Dispatch<SetStateAction<boolean>>, verbose?: boolean }
+  { useTranslation, darkmode, setDarkmode, verbose = false, friendlink = false }:
+  { useTranslation: UseTranslationHook, darkmode: boolean, setDarkmode: Dispatch<SetStateAction<boolean>>, verbose?: boolean, friendlink?: boolean }
 ) {
   const { t } = useTranslation();
   return (
     <>
-      <LangSwitcher verbose={verbose} />
+      <LangSwitcher useTranslation={useTranslation} verbose={verbose} />
       <a href="#" onClick={(e) => {
         e.preventDefault();
         const newDarkmode = !darkmode;
@@ -42,18 +43,20 @@ function NavBarBaseContent(
           <Icons.GitHub />
         }
       </a>
-      <a href="/friendlinks">
-        {verbose ? (
-          t("index.nav.friendlinks")
-        ) : (
-          <Icons.FriendLink />
-        )}
-      </a>
+      {friendlink && (
+        <a href="/friendlinks">
+          {verbose ? (
+            t("index.nav.friendlinks")
+          ) : (
+            <Icons.FriendLink />
+          )}
+        </a>
+      )}
     </>
   )
 }
 
-export default function NavBar({fixpos = false}: {fixpos?: boolean}) {
+export default function NavBar({useTranslation, fixpos = false, friendlink = false}: {useTranslation: UseTranslationHook; fixpos?: boolean; friendlink?: boolean}) {
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isUnscrolled, setIsUnscrolled] = useState<boolean>(true);
@@ -103,7 +106,7 @@ export default function NavBar({fixpos = false}: {fixpos?: boolean}) {
         width: `${progress}%`,
         backgroundColor: (darkmode ? `hsl(${(212.98 + progress*3.6) % 360}deg 97.71% 65.69%)` : `hsl(${(225.93 + progress*3.6) % 360}deg 70.73% 40.2%)`)
       }}/>
-      <a href="/">{config.navbar.title}</a>
+      <a href="/">llcm.top</a>
       <div
         className="pe" style={{ display: isMobile ? "" : "none" }}
         onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -111,14 +114,14 @@ export default function NavBar({fixpos = false}: {fixpos?: boolean}) {
         <Icons.Menu />
       </div>
       <div className="pc" style={{ display: isMobile ? "none" : "" }}>
-        <NavBarBaseContent darkmode={darkmode} setDarkmode={setDarkmode} />
+        <NavBarBaseContent useTranslation={useTranslation} darkmode={darkmode} setDarkmode={setDarkmode} friendlink={friendlink} />
       </div>
 
       {isMobile && ( // 死磕deepseek的第n天
         <>
           <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
             <button className="close-btn ignore-button-default-style" onClick={() => setIsMenuOpen(false)}>✕</button>
-            <NavBarBaseContent verbose={true} darkmode={darkmode} setDarkmode={setDarkmode} />
+            <NavBarBaseContent useTranslation={useTranslation} verbose={true} darkmode={darkmode} setDarkmode={setDarkmode} friendlink={friendlink} />
           </div>
         </>
       )}

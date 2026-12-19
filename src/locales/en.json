@@ -12,7 +12,7 @@
       "bg": "Cannot load wallpaper",
       "subt": "Cannot load subtitle"
     },
-    "version.update": "Welcome back, there is a new ver. {{ver}}, click here to see more details!",
+    "version.update": "Welcome back, there is a new ver. {{ver}}!",
     "portfolio": "Portfolio",
     "contact": "Contact",
     "greeting": {

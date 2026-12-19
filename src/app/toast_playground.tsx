@@ -1,4 +1,4 @@
-import { showToast, ToastType } from "./modules/toast";
+import { showToast, ToastType } from "@lcmtop/modules/toast";
 import { useTranslation } from "react-i18next";
 import { useRef } from "react";
 import config from "../../LCMTOP_CONFIG.json";

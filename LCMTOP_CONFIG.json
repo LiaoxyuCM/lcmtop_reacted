@@ -4,17 +4,8 @@
   },
   "homepage": {
     "wallpaper": "https://t.alcy.cc/pic/fj/109.webp",
-    "version_detail": "https://github.com/LiaoxyuCM/lcmtop_reacted/releases/tag/%VERSION",
     "subtitle": "https://api.liaoxyucm.top/fun/tip.php?lang=%LANG",
     "subtitle_fallback": "/* LiaoxyuCM, Lclimir */"
-  },
-  "navbar": {
-    "title": "llcm.top"
-  },
-  "footer": {
-    "timer": {
-      "start_time": "2026/01/04 22:25:00"
-    }
   },
   "toast_playground": {
     "default_redirect": "https://www.bilibili.com/video/BV1GJ411x7h7"

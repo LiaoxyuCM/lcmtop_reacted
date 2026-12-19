@@ -1,2 +1,5 @@
+packages:
+  - 'src/app/modules'
+
 allowBuilds:
   '@parcel/watcher': true

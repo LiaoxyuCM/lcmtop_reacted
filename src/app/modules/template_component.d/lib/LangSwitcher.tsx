@@ -1,8 +1,10 @@
 // LangSwitcher.tsx
 import { useState, useRef } from "react";
-import { useTranslation } from "react-i18next";
+import type { useTranslation as useTranslationHook } from "react-i18next";
 import Icons from "../../icons";
 import './css/lang_switcher.scss';
+
+type UseTranslationHook = typeof useTranslationHook;
 
 const LANGS = ["en", "zh-CN", "zh-HK", "zh-TW", "ja", "ko"];
 
@@ -24,7 +26,10 @@ const LANG_SHORT: Record<string, string> = {
   "ko": "한"
 };
 
-export default function LangSwitcher({ verbose = false }: { verbose?: boolean }) {
+export default function LangSwitcher(
+  { useTranslation, verbose = false }:
+  { useTranslation: UseTranslationHook, verbose?: boolean }
+) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<number | null>(null);

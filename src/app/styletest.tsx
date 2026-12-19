@@ -1,5 +1,5 @@
 import { useEffect, useState, type JSX } from "react";
-import { Card, TimelineItem, SelectBar, CodeField } from "./modules/components"
+import { Card, TimelineItem, SelectBar, CodeField } from "@lcmtop/modules/components"
 import { useTranslation } from 'react-i18next';
 
 export function Styletest() {

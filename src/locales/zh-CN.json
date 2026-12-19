@@ -12,7 +12,7 @@
       "bg": "无法加载壁纸",
       "subt": "无法加载副标题"
     },
-    "version.update": "欢迎回来, 刚刚本站已经更新至v{{ver}}, 点击这里查看更多内容!",
+    "version.update": "欢迎回来, 刚刚本站已经更新至v{{ver}}",
     "portfolio": "作品集",
     "contact": "联系",
     "greeting": {

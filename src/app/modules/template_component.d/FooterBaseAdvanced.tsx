@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
+import type { useTranslation as useTranslationHook } from "react-i18next";
 import RollingDigits from '../tool.d/RollingDigits';
-import { useTranslation } from "react-i18next";
-import { version } from '../../../../package.json';
-import config from '../../../../LCMTOP_CONFIG.json';
+import { version } from '../package.json';
+
+type UseTranslationHook = typeof useTranslationHook;
 
 export const FooterBase = () => (
   <>
     <p>GPLv3 - &copy; LiaoxyuCM Lclimir × FrontMeteor 2024-{new Date().getFullYear()}</p>
-    <p>lcmtop_reacted&nbsp;
+    <p>lcmtop_reacted core &nbsp;
       <a
-        href={config.homepage.version_detail.replace("%VERSION", version)}
+        href={`https://github.com/LiaoxyuCM/lcmtop_reacted/releases/tag/${version}`}
         target="_blank"
       >v{version}</a>
     </p>
@@ -17,12 +18,12 @@ export const FooterBase = () => (
 )
 
 
-export default function FooterBaseAdvanced() {
+export default function FooterBaseAdvanced({ useTranslation }: { useTranslation: UseTranslationHook }) {
   const { t } = useTranslation();
   const [dur, setDur] = useState({ d: "0", h: "00", m: "00", s: "00" });
 
   useEffect(() => {
-    const startTime = new Date(config.footer.timer.start_time).getTime();
+    const startTime = new Date("2026-01-04T22:25:00+08:00").getTime();
 
     const update = () => {
       const ms = Date.now() - startTime;

@@ -1,11 +1,11 @@
-import { NavBar, FooterBaseAdvanced, Cursor } from './modules/template_components';
-import { Card, TimelineItem } from './modules/components';
+import { NavBar, FooterBaseAdvanced, Cursor } from '@lcmtop/modules/template_components';
+import { Card, TimelineItem } from '@lcmtop/modules/components';
 import { useTranslation } from 'react-i18next';
-import { showToast, ToastType } from './modules/toast';
-import Icons from './modules/icons';
-import LoadingPage from './modules/loadingpage';
+import { showToast, ToastType } from '@lcmtop/modules/toast';
+import Icons from '@lcmtop/modules/icons';
+import LoadingPage from '@lcmtop/modules/loadingpage';
 import { useState, useEffect, useRef, type JSX } from 'react';
-import RevealArticle from './modules/tool.d/RevealArticle';
+import RevealArticle from '@lcmtop/modules/tool/RevealArticle';
 import './css/homepage.scss';
 import { version } from "../../package.json";
 import config from "../../LCMTOP_CONFIG.json";
@@ -45,7 +45,6 @@ function Homepage() {
       showToast.nohook(
         t("index.version.update", {ver: version}),
         {
-          onClick: () => {window.open(config.homepage.version_detail.replace("%VERSION", version), "_blank")},
           duration: 5000
         }
       );
@@ -63,7 +62,12 @@ function Homepage() {
     if (subtitleFetchedRef.current) return;
     subtitleFetchedRef.current = true;
     if (!subtitleLoaded) {
-      fetch(config.homepage.subtitle.replace("%LANG", i18n.language)).then(resp => resp.text()).then((text: string) => {
+      fetch(
+        config.homepage.subtitle.replace("%LANG", i18n.language),
+        {
+          signal: AbortSignal.timeout(3000)
+        }
+      ).then(resp => resp.text()).then((text: string) => {
         setSubtitle(text);
         setSubtitleLoaded(true);
       }).catch(() => {
@@ -284,7 +288,7 @@ function Homepage() {
       {!loading && (
         <>
           <Cursor />
-          <NavBar fixpos={true} />
+          <NavBar useTranslation={useTranslation} fixpos={true} friendlink={true} />
           <div className="homepage hpg-body">
             <section className="homepage overlay">
               <h1 className="cur-target">{t("index.welcome")}</h1>
@@ -333,7 +337,7 @@ function Homepage() {
               </div>
 
               <footer style={{ margin: 0 }}>
-                <FooterBaseAdvanced />
+                <FooterBaseAdvanced useTranslation={useTranslation} />
               </footer>
             </div>
           </div>

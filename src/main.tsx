@@ -1,14 +1,25 @@
-import { StrictMode } from 'react'
+import { StrictMode, type ComponentType } from 'react'
+import { useTranslation } from 'react-i18next'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './index.scss'
 import './i18n'
-import Template from './App.tsx'
+import Template from '@lcmtop/modules/Template'
 import Homepage from './app/index.tsx'
 import FriendLinksContent from './app/friendlinks.tsx'
 import FourZeroFour from './app/404.tsx'
 import ToastPlayground from './app/toast_playground.tsx'
 import { Styletest, ComponentsDoc } from './app/styletest.tsx'
+
+function GenTemplate(element: ComponentType) {
+  return (
+    <Template
+      useTranslation={useTranslation}
+      navbar_friendlink={true}
+      element={element}
+    />
+  )
+}
 
 const router = createBrowserRouter([
   {
@@ -17,23 +28,23 @@ const router = createBrowserRouter([
   },
   {
     path: "/friendlinks",
-    element: <Template element={FriendLinksContent} />
+    element: GenTemplate(FriendLinksContent)
   },
   {
     path: "/styletest",
-    element: <Template element={Styletest} />
+    element: GenTemplate(Styletest)
   },
   {
     path: "/styletest/doc/components",
-    element: <Template element={ComponentsDoc} />
+    element: GenTemplate(ComponentsDoc)
   },
   {
     path: "/styletest/play/toast",
-    element: <Template element={ToastPlayground} />
+    element: GenTemplate(ToastPlayground)
   },
   {
     path: "*",
-    element: <Template element={FourZeroFour} />
+    element: GenTemplate(FourZeroFour)
   }
 ])
 

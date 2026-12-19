@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CardFriendLink } from "./modules/components";
+import { CardFriendLink } from "@lcmtop/modules/components";
 
 export default function FriendLinksContent() {
   const { t } = useTranslation();
