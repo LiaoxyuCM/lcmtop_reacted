@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import type { useTranslation as useTranslationHook } from 'react-i18next';
+import './index.scss';
 import { NavBar, FooterBase, Cursor } from './template_components.tsx';
 // import './index.scss'
 

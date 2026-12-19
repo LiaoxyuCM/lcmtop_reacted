@@ -6,6 +6,7 @@ import Icons from '@lcmtop/modules/icons';
 import LoadingPage from '@lcmtop/modules/loadingpage';
 import { useState, useEffect, useRef, type JSX } from 'react';
 import RevealArticle from '@lcmtop/modules/tool/RevealArticle';
+import '@lcmtop/modules/basecss';
 import './css/homepage.scss';
 import { version } from "../../package.json";
 import config from "../../LCMTOP_CONFIG.json";

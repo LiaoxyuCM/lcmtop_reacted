@@ -12,11 +12,15 @@
     "./toast": "./toast.tsx",
     "./tool/*": "./tool.d/*.tsx",
     "./component/*": "./component.d/*.tsx",
-    "./template_component/*": "./template_component.d/*.tsx"
+    "./template_component/*": "./template_component.d/*.tsx",
+    "./basecss": "./index.scss"
   },
   "peerDependencies": {
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-i18next": "^17.0.4"
+  },
+  "devDependencies": {
+    "sass": "^2.2.0"
   }
 }
