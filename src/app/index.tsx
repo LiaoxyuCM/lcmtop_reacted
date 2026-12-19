@@ -71,7 +71,7 @@ function Homepage() {
           t("index.load_failed.subt"),
           { type: ToastType.Error }
         );
-        setSubtitle("No data");
+        setSubtitle(config.homepage.subtitle_fallback);
         setSubtitleLoaded(true);
       });
     }
