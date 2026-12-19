@@ -75,6 +75,7 @@ function Homepage() {
         setSubtitleLoaded(true);
       });
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subtitleLoaded, t]);
 
   useEffect(() => {
