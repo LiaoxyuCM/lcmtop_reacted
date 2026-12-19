@@ -270,6 +270,7 @@ function Homepage() {
   return (
     <>
       <LoadingPage
+        useTranslation={useTranslation}
         isLoading={loading}
         l_bg={bgLoaded}
         l_subt={subtitleLoaded}

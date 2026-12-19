@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import type { useTranslation as useTranslationHook } from "react-i18next";
 import './css/loadingpage.scss';
 
+type useTranslationHook = typeof useTranslationHook;
+
 interface LoadingPageProps {
+  useTranslation: useTranslationHook;
   isLoading?: boolean;
   onLoadingComplete?: () => void;
   l_bg?: boolean;
@@ -11,6 +14,7 @@ interface LoadingPageProps {
 }
 
 const LoadingPage: React.FC<LoadingPageProps> = ({
+  useTranslation,
   isLoading = true,
   l_bg = true,
   l_subt = true,
