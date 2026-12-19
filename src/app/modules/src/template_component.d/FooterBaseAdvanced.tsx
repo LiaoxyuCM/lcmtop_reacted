@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import type { useTranslation as useTranslationHook } from "react-i18next";
 import RollingDigits from '../tool.d/RollingDigits';
-import { version } from '../package.json';
+import { version } from '../../package.json';
 
 type UseTranslationHook = typeof useTranslationHook;
 

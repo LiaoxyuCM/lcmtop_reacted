@@ -1,18 +1,21 @@
 {
   "name": "@lcmtop/modules",
-  "version": "0.9.0-pre.1",
+  "version": "0.9.0-pre.2",
   "type": "module",
   "exports": {
-    "./Template": "./Template.tsx",
-    "./components": "./components.tsx",
-    "./icons": "./icons.tsx",
-    "./loadingpage": "./loadingpage.tsx",
-    "./template_components": "./template_components.tsx",
-    "./toast": "./toast.tsx",
-    "./tool/*": "./tool.d/*.tsx",
-    "./component/*": "./component.d/*.tsx",
-    "./template_component/*": "./template_component.d/*.tsx",
-    "./basecss": "./index.scss"
+    "./Template": "./src/Template.tsx",
+    "./components": "./src/components.tsx",
+    "./icons": "./src/icons.tsx",
+    "./loadingpage": "./src/loadingpage.tsx",
+    "./template_components": "./src/template_components.tsx",
+    "./toast": "./src/toast.tsx",
+    "./tool/*": "./src/tool.d/*.tsx",
+    "./component/*": "./src/component.d/*.tsx",
+    "./template_component/*": "./src/template_component.d/*.tsx",
+    "./basecss": {
+      "types": "./src/basecss.d.ts",
+      "default": "./src/index.scss"
+    }
   },
   "peerDependencies": {
     "react": "^19.2.5",
