@@ -85,7 +85,7 @@ export default function LangSwitcher(
       <div className={`lang-menu ${open ? "open" : ""}`} role="listbox">
         {!isSupported && (
           <div className="lang-hint warn">
-            {t("language.additional_support_warn")}
+            {t("language.additional_support_warn", "Not in standard support")}
           </div>
         )}
         {LANGS.map((lang, idx) => (

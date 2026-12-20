@@ -290,7 +290,7 @@ function Homepage() {
       {!loading && (
         <>
           <Cursor />
-          <NavBar useTranslation={useTranslation} fixpos={true} friendlink={true} />
+          <NavBar useTranslation={useTranslation} fixpos={true} operations={{friendlink: true, github: true}} />
           <div className="homepage hpg-body">
             <section className="homepage overlay">
               <h1 className="cur-target">{t("index.welcome")}</h1>

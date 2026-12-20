@@ -6,7 +6,7 @@ export default function GenTemplate({element}: {element: ComponentType}) {
   return (
     <Template
       useTranslation={useTranslation}
-      navbar_friendlink={true}
+      navbar_operations={{friendlink: true, github: true}}
       element={element}
     />
   )

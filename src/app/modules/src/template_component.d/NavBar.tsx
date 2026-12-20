@@ -5,9 +5,14 @@ import Icons from "../icons";
 
 type UseTranslationHook = typeof useTranslationHook;
 
+export interface OperationProps {
+  friendlink: boolean,
+  github: boolean
+}
+
 function NavBarBaseContent(
-  { useTranslation, darkmode, setDarkmode, verbose = false, friendlink = false }:
-  { useTranslation: UseTranslationHook, darkmode: boolean, setDarkmode: Dispatch<SetStateAction<boolean>>, verbose?: boolean, friendlink?: boolean }
+  { useTranslation, darkmode, setDarkmode, verbose = false, operations = {friendlink: false, github: false} }:
+  { useTranslation: UseTranslationHook, darkmode: boolean, setDarkmode: Dispatch<SetStateAction<boolean>>, verbose?: boolean, friendlink?: boolean, operations?: OperationProps }
 ) {
   const { t } = useTranslation();
   return (
@@ -37,13 +42,15 @@ function NavBarBaseContent(
           )
         }
       </a>
-      <a href="https://github.com/LiaoxyuCM" target="_blank">
-        {verbose ?
-          <>GitHub</> :
-          <Icons.GitHub />
-        }
-      </a>
-      {friendlink && (
+      {operations.github && (
+        <a href="https://github.com/LiaoxyuCM" target="_blank">
+          {verbose ?
+            <>GitHub</> :
+            <Icons.GitHub />
+          }
+        </a>
+      )}
+      {operations.friendlink && (
         <a href="/friendlinks">
           {verbose ? (
             t("index.nav.friendlinks")
@@ -56,7 +63,7 @@ function NavBarBaseContent(
   )
 }
 
-export default function NavBar({useTranslation, fixpos = false, friendlink = false}: {useTranslation: UseTranslationHook; fixpos?: boolean; friendlink?: boolean}) {
+export default function NavBar({useTranslation, fixpos = false, operations = {friendlink: false, github: false}}: {useTranslation: UseTranslationHook; fixpos?: boolean; operations?: OperationProps}) {
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isUnscrolled, setIsUnscrolled] = useState<boolean>(true);
@@ -114,14 +121,14 @@ export default function NavBar({useTranslation, fixpos = false, friendlink = fal
         <Icons.Menu />
       </div>
       <div className="pc" style={{ display: isMobile ? "none" : "" }}>
-        <NavBarBaseContent useTranslation={useTranslation} darkmode={darkmode} setDarkmode={setDarkmode} friendlink={friendlink} />
+        <NavBarBaseContent useTranslation={useTranslation} darkmode={darkmode} setDarkmode={setDarkmode} operations={operations} />
       </div>
 
       {isMobile && ( // 死磕deepseek的第n天
         <>
           <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
             <button className="close-btn ignore-button-default-style" onClick={() => setIsMenuOpen(false)}>✕</button>
-            <NavBarBaseContent useTranslation={useTranslation} verbose={true} darkmode={darkmode} setDarkmode={setDarkmode} friendlink={friendlink} />
+            <NavBarBaseContent useTranslation={useTranslation} verbose={true} darkmode={darkmode} setDarkmode={setDarkmode} operations={operations} />
           </div>
         </>
       )}

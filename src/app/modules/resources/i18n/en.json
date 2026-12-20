@@ -1,0 +1,10 @@
+{
+  "index": {
+    "nav": {
+      "theme": {
+        "light": "Light mode",
+        "dark": "Dark mode"
+      }
+    }
+  }
+}
