@@ -7,9 +7,7 @@ export function Styletest() {
   const [isToggleButtonActive, sistba] = useState<boolean>(false);
   const te = (data: string, params?: Record<string, string>) => (t("teststyle.element." + data, params));
 
-  const dropdownMenuContent: string[] = [
-    " select>option+", "", ""
-  ].map((value: string, index: number) => (
+  const dropdownMenuContent: string[] = [" select>option+"].concat(Array(50).fill("")).map((value: string, index: number) => (
     te("choice") + `${index}${value}`
   ));
 
@@ -119,15 +117,8 @@ export function Styletest() {
         name="namefield.teststyle.textarea"
         placeholder={te("textarea") + " textarea"}>
       </textarea>
-      { /* <select name="namefield.teststyle.select">
-        {[" select>option+", "", ""].map((value: string, index: number) => (
-          <option key={index} value={`opt_${index}`}>{te("choice") + `${index}${value}`}</option>
-        ))}
-      </select> */ }
       <DropdownRewrite
-        choices={[" select>option+", "", ""].map((value: string, index: number) => (
-          te("choice") + `${index}${value}`
-        ))}
+        choices={dropdownMenuContent}
         onChange={(index) => {setDdCurrSel(index)}}
       >
         <button>{dropdownMenuContent[dropdownCurrentSelected]}</button>
