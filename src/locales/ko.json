@@ -1,4 +1,15 @@
 {
+  "lcmtop_modules": {
+    "nav": {
+      "theme": {
+        "light": "라이트 모드",
+        "dark": "다크 모드"
+      }
+    },
+    "recommended": {
+      "dropdown.search": "검색..."
+    }
+  },
   "global": {
     "yes": "예",
     "no": "아니오",
@@ -54,11 +65,7 @@
       "tools": "도구"
     },
     "nav": {
-      "friendlinks": "링크",
-      "theme": {
-        "light": "라이트 모드",
-        "dark": "다크 모드"
-      }
+      "friendlinks": "링크"
     },
     "timer": "사이트가 지나온 시간",
     "timer_unit.day": "일"

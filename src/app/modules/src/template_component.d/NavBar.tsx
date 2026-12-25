@@ -37,12 +37,12 @@ function NavBarBaseContent(
         {darkmode ?
           (
             verbose ?
-              t("index.nav.theme.light") :
+              t("lcmtop_modules.nav.theme.light") :
               <Icons.LightMode />
           ) :
           (
             verbose ?
-              t("index.nav.theme.dark") :
+              t("lcmtop_modules.nav.theme.dark") :
               <Icons.DarkMode />
           )
         }

@@ -1,4 +1,15 @@
 {
+  "lcmtop_modules": {
+    "nav": {
+      "theme": {
+        "light": "Light mode",
+        "dark": "Dark mode"
+      }
+    },
+    "recommended": {
+      "dropdown.search": "Search..."
+    }
+  },
   "global": {
     "yes": "Yes",
     "no": "No",
@@ -54,11 +65,7 @@
       "tools": "Tools"
     },
     "nav": {
-      "friendlinks": "FriendLinks",
-      "theme": {
-        "light": "Light mode",
-        "dark": "Dark mode"
-      }
+      "friendlinks": "FriendLinks"
     },
     "timer": "Running for ",
     "timer_unit.day": "d"

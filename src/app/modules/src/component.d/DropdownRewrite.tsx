@@ -11,13 +11,13 @@ interface FilteredChoicesProps {
 }
 
 export default function DropdownRewrite(
-  { children, choices, onChange, showSearch=true, searchContent="Search...", side="left" }:
+  { children, choices, onChange, showSearch=true, searchPlaceholder="Search...", side="left" }:
   {
     children?: ReactNode,
     choices: (string|number|boolean)[],
     onChange: (index: number) => void,
     showSearch?: boolean,
-    searchContent?: string,
+    searchPlaceholder?: string,
     side?: ("left"|"right")
   }
 ) {
@@ -28,7 +28,7 @@ export default function DropdownRewrite(
   const [showBackToTop, setShowBackToTop] = useState(false);
   const choicesListRef = useRef<HTMLDivElement>(null);
   const filteredChoices: FilteredChoicesProps[] = choices.map((choice, idx) => (
-    { choice, idx, searchMatched: String(choice).toLowerCase().includes(searchTerm.trim().toLowerCase()) }
+    { choice: String(choice), idx, searchMatched: String(choice).toLowerCase().includes(searchTerm.trim().toLowerCase()) }
   ));
 
   const handleEnter = () => {
@@ -67,7 +67,7 @@ export default function DropdownRewrite(
               type="search"
               className="dropdown-search"
               aria-label="Search options"
-              placeholder="Search options..."
+              placeholder={searchPlaceholder}
               value={searchTerm}
               style={{width: showBackToTop ? "calc(100% - 50.1px)":"100%"}}
               onChange={(event) => {

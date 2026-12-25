@@ -1,10 +1,13 @@
 {
-  "index": {
+  "lcmtop_modules": {
     "nav": {
       "theme": {
         "light": "ライトモード",
         "dark": "ダークモード"
       }
+    },
+    "recommended": {
+      "dropdown.search": "検索..."
     }
   }
 }

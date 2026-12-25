@@ -120,6 +120,7 @@ export function Styletest() {
       <DropdownRewrite
         choices={dropdownMenuContent}
         onChange={(index) => {setDdCurrSel(index)}}
+        searchPlaceholder={t("lcmtop_modules.recommended.dropdown.search")}
       >
         <button>{dropdownMenuContent[dropdownCurrentSelected]}</button>
       </DropdownRewrite>

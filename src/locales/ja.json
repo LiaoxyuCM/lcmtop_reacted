@@ -1,4 +1,15 @@
 {
+  "lcmtop_modules": {
+    "nav": {
+      "theme": {
+        "light": "ライトモード",
+        "dark": "ダークモード"
+      }
+    },
+    "recommended": {
+      "dropdown.search": "検索..."
+    }
+  },
   "global": {
     "yes": "はい",
     "no": "いいえ",
@@ -54,11 +65,7 @@
       "tools": "ツール"
     },
     "nav": {
-      "friendlinks": "リンク集",
-      "theme": {
-        "light": "ライトモード",
-        "dark": "ダークモード"
-      }
+      "friendlinks": "リンク集"
     },
     "timer": "当サイトは経過しました",
     "timer_unit.day": "日"

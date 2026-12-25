@@ -1,4 +1,15 @@
 {
+  "lcmtop_modules": {
+    "nav": {
+      "theme": {
+        "light": "亮色模式",
+        "dark": "暗色模式"
+      }
+    },
+    "recommended": {
+      "dropdown.search": "搜索..."
+    }
+  },
   "global": {
     "yes": "是",
     "no": "否",
@@ -54,11 +65,7 @@
       "tools": "工具"
     },
     "nav": {
-      "friendlinks": "友鏈",
-      "theme": {
-        "light": "亮色模式",
-        "dark": "暗色模式"
-      }
+      "friendlinks": "友鏈"
     },
     "timer": "本站已走過",
     "timer_unit.day": "天"

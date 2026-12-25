@@ -1,10 +1,13 @@
 {
-  "index": {
+  "lcmtop_modules": {
     "nav": {
       "theme": {
         "light": "Light mode",
         "dark": "Dark mode"
       }
+    },
+    "recommended": {
+      "dropdown.search": "Search..."
     }
   }
 }
