@@ -1,0 +1,91 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      .card {
+        border-color: var(--card-border);
+        background-color: var(--secondary-bg);
+
+        h3::after {
+          width: 40px;
+        }
+      }
+    }
+  }
+
+  &.friendlinks {
+    .card {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 15px;
+    }
+    img {
+      border-radius: 5px;
+    }
+  }
+}
+
+.card {
+  background-color: var(--secondary-bg);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid var(--primary-border);
+  box-shadow: 0 4px 12px var(--timer-shadow);
+  transition: all 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 600px) {
+    padding: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-text);
+    letter-spacing: -0.01em;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--card-title-bg-gradient-left), var(--card-border));
+      transition: width 0.3s ease;
+    }
+  }
+
+  .description {
+    color: var(--card-description);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin: 0;
+    display: -webkit-box;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+}

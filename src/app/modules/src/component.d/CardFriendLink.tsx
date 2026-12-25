@@ -1,4 +1,5 @@
 import type BaseCardProps from "./lib/BaseCardProps";
+import "./lib/css/cards.scss";
 
 interface CardFriendLinkProps extends BaseCardProps {
   imagesrc: string

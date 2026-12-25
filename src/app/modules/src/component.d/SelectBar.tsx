@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import "./lib/css/selectbar.scss";
 
 export default function SelectBar(
   {

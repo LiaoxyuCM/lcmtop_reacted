@@ -1,3 +1,5 @@
+import "./lib/css/timeline.scss";
+
 interface TimelineProps {
   time: string;
   title: string;

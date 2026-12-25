@@ -1,0 +1,65 @@
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0.35rem;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: 2px;
+    background: var(--timeline-line);
+    border-radius: 2px;
+  }
+
+  &__item {
+    position: relative;
+    padding: 0 0 1.1rem 0.9rem;
+    display: flex;
+    gap: 0.75rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -1.15rem;
+      top: 0.45rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--timeline-point);
+      box-shadow: 0 0 0 3px var(--primary-bg);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  &__time {
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary-text);
+    letter-spacing: 0.02em;
+    padding-top: 0.15rem;
+    min-width: 3.2rem;
+  }
+
+  &__title {
+    margin: 0 0 0.2rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--secondary-text);
+  }
+
+  &__desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--card-description);
+    line-height: 1.6;
+  }
+}
+

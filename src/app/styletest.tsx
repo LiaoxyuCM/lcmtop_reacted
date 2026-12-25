@@ -1,11 +1,19 @@
 import { useEffect, useState, type JSX } from "react";
-import { Card, TimelineItem, SelectBar, CodeField } from "@lcmtop/modules/components"
+import { Card, TimelineItem, SelectBar, CodeField, DropdownRewrite } from "@lcmtop/modules/components"
 import { useTranslation } from 'react-i18next';
 
 export function Styletest() {
   const { t } = useTranslation();
   const [isToggleButtonActive, sistba] = useState<boolean>(false);
-  const te = (data: string, params?: Record<string, string>) => (t("teststyle.element." + data, params))
+  const te = (data: string, params?: Record<string, string>) => (t("teststyle.element." + data, params));
+
+  const dropdownMenuContent: string[] = [
+    " select>option+", "", ""
+  ].map((value: string, index: number) => (
+    te("choice") + `${index}${value}`
+  ));
+
+  const [dropdownCurrentSelected, setDdCurrSel] = useState<number>(0);
   return (
     <>
       {[1, 2, 3, 4, 5, 6].map((level: number) => {
@@ -111,11 +119,19 @@ export function Styletest() {
         name="namefield.teststyle.textarea"
         placeholder={te("textarea") + " textarea"}>
       </textarea>
-      <select name="namefield.teststyle.select">
+      { /* <select name="namefield.teststyle.select">
         {[" select>option+", "", ""].map((value: string, index: number) => (
           <option key={index} value={`opt_${index}`}>{te("choice") + `${index}${value}`}</option>
         ))}
-      </select>
+      </select> */ }
+      <DropdownRewrite
+        choices={[" select>option+", "", ""].map((value: string, index: number) => (
+          te("choice") + `${index}${value}`
+        ))}
+        onChange={(index) => {setDdCurrSel(index)}}
+      >
+        <button>{dropdownMenuContent[dropdownCurrentSelected]}</button>
+      </DropdownRewrite>
       <SelectBar
         choices={[
           te("selectbar") + " SelectBar(...)",

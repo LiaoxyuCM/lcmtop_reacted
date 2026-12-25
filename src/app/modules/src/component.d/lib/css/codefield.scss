@@ -1,0 +1,65 @@
+@use "../../../css/plugin/catpplug.scss";
+
+.codefield {
+  display: block;
+  background-color: var(--catp-base);
+  padding: 8px 10px; // 3*4 3*5
+  border-radius: 8px;
+  position: relative;
+
+  .codeline {
+    font-family: 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+
+    display: flex;
+    flex-direction: row;
+
+    .code {
+      color: var(--catp-text);
+    }
+
+    .codelnnumber {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+
+      color: var(--catp-subtext0);
+    }
+  }
+
+  .copybtn {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    transform: translateX(-100%) translate(-2px, 2px);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    padding: 2px;
+    background-color: var(--code-bg);
+    border: 2px solid var(--card-border);
+    opacity: 0;
+    transition: .2s opacity ease-out, .2s border-color ease-out;
+
+    &:hover {
+      border-color: var(--primary-text);
+      cursor: pointer;
+    }
+
+    &.copied {
+      border-color: var(--hint-success-fg);
+      opacity: 1;
+      pointer-events: none;
+    }
+  }
+
+  &:hover .copybtn {
+    opacity: 1;
+  }
+}
+

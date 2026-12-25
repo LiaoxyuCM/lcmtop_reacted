@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type BaseCardProps from "./lib/BaseCardProps";
+import "./lib/css/cards.scss";
 
 interface CardProps extends BaseCardProps {
   iconAttach?: ReactNode;

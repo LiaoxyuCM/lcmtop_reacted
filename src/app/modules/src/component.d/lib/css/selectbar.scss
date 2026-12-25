@@ -1,0 +1,41 @@
+@use "../../../css/public/global_vars.scss" as *;
+
+.selectbar {
+  @extend %selectbar-and-ul;
+  .choice {
+    @include selectbar-choices-and-li(11px);
+    cursor: pointer;
+    position: relative;
+
+    @mixin choices-bottom-styles($bg) {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: $bg;
+    }
+
+    &::before {
+      @include choices-bottom-styles(var(--list-border));
+      width: 100%;
+    }
+    &::after {
+      @include choices-bottom-styles(var(--selectbar-hover));
+      transition: all 0.3s ease-in-out;
+    }
+    &:hover::after {
+      width: 100%;
+    }
+    &.selected {
+      position: relative;
+
+      &::after {
+        background-color: var(--timeline-point);
+        width: 100%
+      }
+    }
+  }
+}
+

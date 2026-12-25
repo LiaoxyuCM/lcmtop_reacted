@@ -1,25 +1,7 @@
 @use "../../../css/public/global_vars.scss" as *;
+@use "../../../component.d/lib/css/dropdown_rewrite.scss" as *;
 
-body {
-  &:not(.dark) {
-    --langswitch-hover-fg: #{shadow-black(0.89)};
-    --langswitch-hover-bg: #d8e9ff;
-    --langswitch-selected: #3381ff;
-    --langswitch-bg: #f8fbff70;
-  }
-  &.dark {
-    --langswitch-hover-fg: #{shadow-white(0.89)};
-    --langswitch-hover-bg: #{shadow-white(0.08)};
-    --langswitch-selected: #2b70e1;
-    --langswitch-bg: #070c1870;
-  }
-}
-
-.lang-switcher {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-
+.dropdown-switcher {
   .lang-trigger {
     @extend %global-navbar; // 复用导航栏链接视觉
     display: inline-flex;
@@ -36,68 +18,11 @@ body {
       color: var(--primary-text);
     }
   }
-
-  .lang-menu {
-    position: absolute;
-    top: 100%;
-    right: 0; // 避免超出屏幕右侧
-    margin-top: 6px;
-    min-width: 220px;
-    padding: 6px;
-    background: var(--langswitch-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--primary-border);
-    border-radius: 8px;
-    box-shadow: 0 8px 24px var(--nav-shadow);
-    opacity: 0;
-    transform: translateY(-4px);
-    pointer-events: none;
-    transition: opacity .18s ease, transform .18s ease;
-    z-index: 200;
-
-    &.open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .lang-hint {
-      font-size: 12px;
-      padding: 6px 8px;
-      margin-bottom: 4px;
-      border-radius: 4px;
-    }
-
-    .lang-item {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 5px;
-      background: transparent;
-      color: var(--secondary-text);
-      font-size: 14px;
-      cursor: pointer;
-      transition: background .15s ease, color .15s ease;
-
-      &:hover {
-        background: var(--langswitch-hover-bg);
-        color: var(--langswitch-hover-fg);
-      }
-
-      &.selected {
-        background: var(--langswitch-selected);
-        color: #fff;
-      }
-    }
-  }
 }
 
 // 移动端菜单里也复用同一套样式，verbose 模式带文字
 @media (max-width: 600px) {
-  .mobile-menu .lang-switcher {
+  .mobile-menu .dropdown-switcher {
     display: block;
     width: 100%;
 
@@ -107,11 +32,10 @@ body {
       padding: 10px 20px;
     }
 
-    .lang-menu {
+    .dropdown-menu {
       position: static;
       opacity: 1;
       transform: none;
-      pointer-events: auto;
       box-shadow: none;
       border: none;
       background: transparent;

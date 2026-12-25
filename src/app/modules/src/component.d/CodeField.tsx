@@ -1,5 +1,6 @@
 import { useRef, useState, type JSX, type ReactNode } from "react";
 import Icons from '../icons';
+import "./lib/css/codefield.scss";
 
 export default function CodeField({ children }: { children: ReactNode }) {
   const [isCopied, setIsCopied] = useState<boolean>(false);
