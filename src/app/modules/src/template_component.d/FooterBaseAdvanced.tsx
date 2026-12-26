@@ -5,9 +5,9 @@ import { version } from '../../package.json';
 
 type UseTranslationHook = typeof useTranslationHook;
 
-export const FooterBase = () => (
+export const FooterBase = ({ copyrightContent }: {copyrightContent: string}) => (
   <>
-    <p>GPLv3 - &copy; LiaoxyuCM Lclimir × FrontMeteor 2024-{new Date().getFullYear()}</p>
+    <p>{copyrightContent}</p>
     <p>@lcmtop/modules&nbsp;
       <a
         href={`https://github.com/LiaoxyuCM/lcmtop_reacted/releases/tag/${version}`}
@@ -18,7 +18,7 @@ export const FooterBase = () => (
 )
 
 
-export default function FooterBaseAdvanced({ useTranslation }: { useTranslation: UseTranslationHook }) {
+export default function FooterBaseAdvanced({ useTranslation, copyrightContent }: { useTranslation: UseTranslationHook, copyrightContent: string }) {
   const { t } = useTranslation();
   const [dur, setDur] = useState({ d: "0", h: "00", m: "00", s: "00" });
 
@@ -58,7 +58,7 @@ export default function FooterBaseAdvanced({ useTranslation }: { useTranslation:
 
   return (
     <div className="footer footer-basic">
-      <FooterBase />
+      <FooterBase copyrightContent={copyrightContent} />
       <p className="site-timer">
         {t("index.timer")}
         <RollingDigits value={dur.d} />{t("index.timer_unit.day")}&nbsp;

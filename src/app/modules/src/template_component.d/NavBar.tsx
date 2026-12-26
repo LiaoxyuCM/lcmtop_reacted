@@ -5,14 +5,24 @@ import Icons from "../icons";
 
 type UseTranslationHook = typeof useTranslationHook;
 
+interface GitHubProps {
+  appear?: boolean;
+  yourUsername?: string
+}
+
 export interface OperationProps {
-  friendlink: boolean,
-  github: boolean,
+  friendlink?: boolean;
+  github?: GitHubProps;
   accepted_langs?: LangDetailProps[]
 }
 
 function NavBarBaseContent(
-  { useTranslation, darkmode, setDarkmode, verbose = false, operations = {friendlink: false, github: false, accepted_langs: []} }:
+  { useTranslation, darkmode, setDarkmode, verbose = false, operations = {
+    friendlink: false, github: {
+      appear: false,
+      yourUsername: "SomeoneOnGithub"
+    }, accepted_langs: []
+  } }:
   { useTranslation: UseTranslationHook, darkmode: boolean, setDarkmode: Dispatch<SetStateAction<boolean>>, verbose?: boolean, friendlink?: boolean, operations?: OperationProps }
 ) {
   const { t } = useTranslation();
@@ -21,7 +31,7 @@ function NavBarBaseContent(
       <LangSwitcher
         useTranslation={useTranslation}
         verbose={verbose}
-        accepted_langs={[]}
+        accepted_langs={operations.accepted_langs ?? []}
       />
       <a href="#" onClick={(e) => {
         e.preventDefault();
@@ -47,8 +57,8 @@ function NavBarBaseContent(
           )
         }
       </a>
-      {operations.github && (
-        <a href="https://github.com/LiaoxyuCM" target="_blank">
+      {operations.github?.appear && (
+        <a href={"https://github.com/"+window.encodeURIComponent(operations.github.yourUsername ?? "SomeoneOnGithub")} target="_blank">
           {verbose ?
             <>GitHub</> :
             <Icons.GitHub />
@@ -68,7 +78,12 @@ function NavBarBaseContent(
   )
 }
 
-export default function NavBar({useTranslation, fixpos = false, operations = {friendlink: false, github: false}}: {useTranslation: UseTranslationHook; fixpos?: boolean; operations?: OperationProps}) {
+export interface TitleProps {
+  content?: string;
+  link?: string
+}
+
+export default function NavBar({useTranslation, fixpos = false, title = {content: "Page", link: "/"}, operations = {}}: {useTranslation: UseTranslationHook; fixpos?: boolean; title?: TitleProps; operations?: OperationProps}) {
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isUnscrolled, setIsUnscrolled] = useState<boolean>(true);
@@ -118,7 +133,7 @@ export default function NavBar({useTranslation, fixpos = false, operations = {fr
         width: `${progress}%`,
         backgroundColor: (darkmode ? `hsl(${(212.98 + progress*3.6) % 360}deg 97.71% 65.69%)` : `hsl(${(225.93 + progress*3.6) % 360}deg 70.73% 40.2%)`)
       }}/>
-      <a href="/">llcm.top</a>
+      <a href={title.link}>{title.content}</a>
       <div
         className="pe" style={{ display: isMobile ? "" : "none" }}
         onClick={() => setIsMenuOpen(!isMenuOpen)}

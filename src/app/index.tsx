@@ -290,7 +290,21 @@ function Homepage() {
       {!loading && (
         <>
           <Cursor />
-          <NavBar useTranslation={useTranslation} fixpos={true} operations={{friendlink: true, github: true}} />
+          <NavBar
+            useTranslation={useTranslation}
+            fixpos={true}
+            operations={{
+              friendlink: true,
+              github: {
+                appear: true,
+                yourUsername: "LiaoxyuCM"
+              }
+            }}
+            title={{
+              content: "llcm.top",
+              link: "/"
+            }}
+          />
           <div className="homepage hpg-body">
             <section className="homepage overlay">
               <h1 className="cur-target">{t("index.welcome")}</h1>
@@ -339,7 +353,10 @@ function Homepage() {
               </div>
 
               <footer style={{ margin: 0 }}>
-                <FooterBaseAdvanced useTranslation={useTranslation} />
+                <FooterBaseAdvanced
+                  copyrightContent={`GPLv3 - © LiaoxyuCM Lclimir × FrontMeteor 2024-${new Date().getFullYear()}`}
+                  useTranslation={useTranslation}
+                />
               </footer>
             </div>
           </div>
