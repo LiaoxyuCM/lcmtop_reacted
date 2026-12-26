@@ -1,5 +1,5 @@
 Just a boring library module.
 
-Some necessary translations are in resources/i18n
+All needed resources are in ./resources.
 
 [GitHub](https://github.com/LiaoxyuCM/lcmtop_reacted)
