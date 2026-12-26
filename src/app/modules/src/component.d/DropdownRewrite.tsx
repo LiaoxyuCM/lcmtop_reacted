@@ -15,7 +15,7 @@ export default function DropdownRewrite(
   {
     children?: ReactNode,
     choices: (string|number|boolean)[],
-    onChange: (index: number) => void,
+    onChange?: (index: number) => void,
     showSearch?: boolean,
     searchPlaceholder?: string,
     side?: ("left"|"right")
@@ -110,7 +110,7 @@ export default function DropdownRewrite(
               }}
               onClick={() => {
                 setChoosenIdx(idx);
-                onChange(idx);
+                onChange?.(idx);
               }}
             >
               {String(choice)}

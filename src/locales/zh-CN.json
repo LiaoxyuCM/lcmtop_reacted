@@ -132,15 +132,6 @@
       "timeline": "时间线",
       "selectbar": "选择栏"
     },
-    "doc.components": {
-      "learn": "组件 {{el}} 的参数",
-      "param": {
-        "name": "参数",
-        "type": "类型",
-        "required": "是否必传",
-        "default": "默认值"
-      }
-    },
     "toast": {
       "enter": "测试信息框",
       "input": {

@@ -132,15 +132,6 @@
       "timeline": "タイムライン",
       "selectbar": "選択バー"
     },
-    "doc.components": {
-      "learn": "コンポーネント {{el}} のパラメータ",
-      "param": {
-        "name": "パラメータ",
-        "type": "型",
-        "required": "必須かどうか",
-        "default": "デフォルト値"
-      }
-    },
     "toast": {
       "enter": "テスト情報ボックス",
       "input": {

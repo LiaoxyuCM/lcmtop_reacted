@@ -132,15 +132,6 @@
       "timeline": "타임라인",
       "selectbar": "선택 바"
     },
-    "doc.components": {
-      "learn": "컴포넌트 {{el}}의 매개변수",
-      "param": {
-        "name": "매개변수",
-        "type": "유형",
-        "required": "필수 여부",
-        "default": "기본값"
-      }
-    },
     "toast": {
       "enter": "테스트 정보 상자",
       "input": {

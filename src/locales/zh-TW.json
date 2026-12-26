@@ -132,15 +132,6 @@
       "timeline": "時間線",
       "selectbar": "選擇欄"
     },
-    "doc.components": {
-      "learn": "組件 {{el}} 的參數",
-      "param": {
-        "name": "參數",
-        "type": "類型",
-        "required": "是否必傳",
-        "default": "預設值"
-      }
-    },
     "toast": {
       "enter": "測試資訊框",
       "input": {

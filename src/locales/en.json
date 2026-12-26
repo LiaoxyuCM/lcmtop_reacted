@@ -132,15 +132,6 @@
       "timeline": "Timeline",
       "selectbar": "Select Bar"
     },
-    "doc.components": {
-      "learn": "Parameters of component {{el}}",
-      "param": {
-        "name": "Parameter",
-        "type": "Type",
-        "required": "Required?",
-        "default": "Default"
-      }
-    },
     "toast": {
       "enter": "Toast Playground",
       "input": {

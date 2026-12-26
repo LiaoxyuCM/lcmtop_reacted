@@ -8,7 +8,7 @@ type UseTranslationHook = typeof useTranslationHook;
 export const FooterBase = () => (
   <>
     <p>GPLv3 - &copy; LiaoxyuCM Lclimir × FrontMeteor 2024-{new Date().getFullYear()}</p>
-    <p>lcmtop_reacted core &nbsp;
+    <p>@lcmtop/modules&nbsp;
       <a
         href={`https://github.com/LiaoxyuCM/lcmtop_reacted/releases/tag/${version}`}
         target="_blank"

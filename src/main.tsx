@@ -6,7 +6,7 @@ import Homepage from './app/index.tsx'
 import FriendLinksContent from './app/friendlinks.tsx'
 import FourZeroFour from './app/404.tsx'
 import ToastPlayground from './app/toast_playground.tsx'
-import { Styletest, ComponentsDoc } from './app/styletest.tsx'
+import Styletest from './app/styletest.tsx'
 import GenTemplate from './GenTemplate.tsx'
 
 const router = createBrowserRouter([
@@ -21,10 +21,6 @@ const router = createBrowserRouter([
   {
     path: "/styletest",
     element: <GenTemplate element={Styletest} />
-  },
-  {
-    path: "/styletest/doc/components",
-    element: <GenTemplate element={ComponentsDoc} />
   },
   {
     path: "/styletest/play/toast",

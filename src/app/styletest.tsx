@@ -1,8 +1,8 @@
-import { useEffect, useState, type JSX } from "react";
+import { useState, type JSX } from "react";
 import { Card, TimelineItem, SelectBar, CodeField, DropdownRewrite } from "@lcmtop/modules/components"
 import { useTranslation } from 'react-i18next';
 
-export function Styletest() {
+export default function Styletest() {
   const { t } = useTranslation();
   const [isToggleButtonActive, sistba] = useState<boolean>(false);
   const te = (data: string, params?: Record<string, string>) => (t("teststyle.element." + data, params));
@@ -88,11 +88,6 @@ export function Styletest() {
           </div>
         ))}
       </CodeField>
-      <p>
-        <a href="/styletest/doc/components#codefield">{
-          t("teststyle.doc.components.learn", {el: te("codefield")})
-        }</a>
-      </p>
       <button>{te("button.default")} button</button>
       <button
         className={isToggleButtonActive ? "selected" : ""}
@@ -131,9 +126,6 @@ export function Styletest() {
           te("selectbar")
         ]}
       />
-      <a href="/styletest/doc/components#selectbar">{
-        t("teststyle.doc.components.learn", {el: te("selectbar")})
-      }</a>
       <br />
 
       <div className="hint">
@@ -160,11 +152,9 @@ export function Styletest() {
           link=""
         />
         <Card
-          title="React"
-          content={
-            t("teststyle.doc.components.learn", {el: te("card.normal")})
-          }
-          link="/styletest/doc/components#card"
+          title={te("card.normal")}
+          content="Lorem ipsum dolor sit amet"
+          link=""
         />
         <Card
           title={te("card.normal")}
@@ -202,200 +192,9 @@ export function Styletest() {
           content="ol.timeline&gt;TimelineItem(...)"
         />
       </ol>
-      <a href="/styletest/doc/components#timeline">
-        {t("teststyle.doc.components.learn", {el: te("timeline")})}
-      </a><br />
       <a href="/styletest/play/toast">
         {t("teststyle.toast.enter")}
       </a>
     </>
   )
 }
-
-const ParamThead = () => {
-  const { t } = useTranslation();
-  return (
-    <thead>
-      <tr>
-        {["name", "type", "required", "default"].map((key: string) => (
-          <th key={key}>{t("teststyle.doc.components.param." + key)}</th>
-        ))}
-      </tr>
-    </thead>
-  )
-}
-
-export function ComponentsDoc() {
-  const { t } = useTranslation();
-  const te = (data: string) => (t("teststyle.element." + data))
-
-  useEffect(() => {
-    const rawHash: string = window.location.hash;
-    if (!(!rawHash || rawHash === '#')) {
-
-      const targetId: string = rawHash.substring(1);
-
-      if (targetId) {
-        const targetElement = document.getElementById("art:" + targetId);
-        if (targetElement) {
-          const elementPosition: number = targetElement.getBoundingClientRect().top;
-          const currentScroll: number = window.pageYOffset;
-          const targetPosition: number = currentScroll + elementPosition - 50;
-          window.scrollTo({
-            top: targetPosition,
-            behavior: 'smooth'
-          });
-        }
-      }
-    }
-
-  }, []);
-
-  return (
-    <>
-      <h2 id="art:codefield">{te("codefield")} &lt;CodeField /&gt;</h2>
-      <table>
-        <ParamThead />
-        <tbody>
-          <tr>
-            <td>children</td>
-            <td>JSX.Element</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2 id="art:selectbar">{te("selectbar")} &lt;SelectBar /&gt;</h2>
-      <table>
-        <ParamThead />
-        <tbody>
-          <tr>
-            <td>choices</td>
-            <td>string[]</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>selectedIdx</td>
-            <td>number</td>
-            <td>{t("global.no")}</td>
-            <td>0</td>
-          </tr>
-          <tr>
-            <td>onChange</td>
-            <td>(index: number) =&gt; void</td>
-            <td>{t("global.no")}</td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2 id="art:card">{te("card.normal")} &lt;Card /&gt;</h2>
-      <table>
-        <ParamThead />
-        <tbody>
-          <tr>
-            <td>title</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>iconAttach</td>
-            <td>ReactNode (svg)</td>
-            <td>{t("global.no")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>content</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>link</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>visible</td>
-            <td>boolean</td>
-            <td>{t("global.no")}</td>
-            <td>true</td>
-          </tr>
-          <tr>
-            <td>targetblank</td>
-            <td>boolean</td>
-            <td>{t("global.no")}</td>
-            <td>false</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2 id="art:card-friendlink">{te("card.friendlink")} &lt;CardFriendLink /&gt;</h2>
-      <table>
-        <ParamThead />
-        <tbody>
-          <tr>
-            <td>title</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>content</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>link</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>imagesrc</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>targetblank</td>
-            <td>boolean</td>
-            <td>{t("global.no")}</td>
-            <td>true</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2 id="art:timeline">{te("timeline")} &lt;TimelineItem /&gt;</h2>
-      <table>
-        <ParamThead />
-        <tbody>
-          <tr>
-            <td>time</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>title</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>content</td>
-            <td>string</td>
-            <td>{t("global.yes")}</td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
-    </>
-  )
-}
-
