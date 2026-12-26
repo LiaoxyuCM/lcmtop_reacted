@@ -1,0 +1,28 @@
+name: Publish npm package
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: contains(join(github.event.commits.*.message, ' '), '[publish_to_npm]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+      - run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-pre\.[0-9]+$ ]]; then
+            npm publish --access public --tag=prerelease
+          else
+            npm publish --access public
+          fi
+        working-directory: src/app/modules
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
